@@ -139,7 +139,7 @@ But of course, you can trigger scene specific commands based on the currently ac
 OMOTE is using the [Light and Versatile Graphics Library](https://lvgl.io/). If you want to learn more about how to use lvgl, [this is a good starting point](https://docs.lvgl.io/8.3/overview/index.html).
 
 The library is very powerful, but also resource demanding, at least for an ESP32. Lack of memory has been an issue in the past.
-Most of the problems are solved, but you should read section [memory](https://github.com/KlausMu/OMOTE/wiki/How-to-understand-and-modify-the-software#memory).
+Most of the problems are solved, but you should read section [memory](https://github.com/CoretechR/OMOTE/wiki/How-to-understand-and-modify-the-software#memory).
 
 # How to
 
