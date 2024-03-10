@@ -15,10 +15,12 @@ device_smarthome | control your smart home with MQTT | MQTT | example on how to 
 device_keyboard_ble | BLE keyboard that can be connected to a media player | BLE | can be used to connect to e.g. a Fire TV or anything else that can be controlled with an BLE keyboard
 device_keyboard_mqtt | a special "keyboard" that can send MQTT messages | MQTT | Can be used together with [another ESP32 emulating a hardware keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard) that can be connected to a media player with an USB port. Use this if you can't or don't want to connect your media player with BLE to the OMOTE (BLE needs lot of resources on the OMOTE)
 
-## What is the minimum I have to do?
+## What is the minimum you have to do?
 If you simply want to use this setup and to see how it looks like, then
 * copy file `secrets_override_example.h` to `secrets_override.h`
 * put in this file your WiFi credentials and the address of your MQTT broker
+* if you want to use WiFi, check if `-D ENABLE_WIFI_AND_MQTT=1` is set in `platformio.ini`
+* if you want to use the BLE keyboard, check if `-D ENABLE_BLUETOOTH=1` is set in `platformio.ini`, and if `#define ENABLE_KEYBOARD_BLE` is in file `device_keyboard_ble.h` 
 * compile the firmware and upload it to your OMOTE
 
 If you want to understand how to adjust the software to your needs, please continue reading the next sections.
@@ -134,13 +136,93 @@ If you want a specific action to happen, simply call the `commandHandler` like `
 Currently, we don't provide standard bindings and scene specific bindings for gui actions as we do for the hardware keys. This is something for the near future.
 But of course, you can trigger scene specific commands based on the currently active scene. You know at runtime which scene currently is active, so that you can do context specific actions. But it has to be done in code by yourself.
 
-OMOTE is using the [Light and Versatile Graphics Library](https://lvgl.io/), which is very powerful, but also resource demanding.
-There is ongoing work to minimize memory usage of lvgl in OMOTE, but this has not yet been finished.
-Until then, please be aware that you might encounter memory issues. If you are interested, please read this discussion about [Memory usage and optimization](https://github.com/CoretechR/OMOTE/discussions/59)
+OMOTE is using the [Light and Versatile Graphics Library](https://lvgl.io/). If you want to learn more about how to use lvgl, [this is a good starting point](https://docs.lvgl.io/8.3/overview/index.html).
 
-If you want to learn more about how to use lvgl, [this is a good starting point](https://docs.lvgl.io/8.3/overview/index.html).
+The library is very powerful, but also resource demanding, at least for an ESP32. Lack of memory has been an issue in the past.
+Most of the problems are solved, but you should read section [memory](https://github.com/KlausMu/OMOTE/wiki/How-to-understand-and-modify-the-software#memory).
+
+# How to
+
+## add WiFi credentials
+Copy file `secrets_override_example.h` to file `secrets_override.h`. This file will never by under version control, so you can safely put your secrets in this file.
+
+## register new device
+* create new folder, similar to `device_samsungTV`
+* take an existing device as template and copy e.g. the two files from `device_samsungTV` to your new folder and rename files
+* rename function `register_device_samsung()`
+* list all the available commands in the header file
+* register the commands in the cpp file
+* register device in `main.cpp` with a call to `register_device_*()`
+* if you need a different kind if IR code to be sent which is currently not supported, add it to `enum commandHandlers` or ask for support
+
+## register new gui
+* take an existing gui as template and copy the two files (.h and .cpp)
+* if the new gui is specific for a single device, then place the files in the same folder as the device
+* if the new gui is for more than one device or not related at all to a device, place it in folder `gui_general_and_keys`
+* each gui must have a unique name which is defined in the .h file
+* rename function `register_gui_*`
+* register gui in `main.cpp` with a call to `register_gui_*()`
+* if you want to deactivate a gui, simply comment out the corresponding line in `main.cpp`
+
+## register a scene
+* take an existing scene as template and copy the two files (.h and .cpp)
+* place them in folder `scenes`
+* each scene must have a unique name which is defined in the .h file
+* rename function `register_scene_*`
+* define scene specific overrides for the hardware keys
+* define start and end sequences for the scene
+* register scene in `main.cpp` with a call to `register_scene_*()`
+* if you want to deactivate a scene, simply comment out the corresponding line in `main.cpp`
+
+## register special commands
+* you can define own commands like `MY_SPECIAL_COMMAND` which is not binded to a single device. Can be used at runtime for whatever you like, e.g. for sending a sequence of commands. Search in the code for `MY_SPECIAL_COMMAND` to see an example on how to do it.
+
+# Memory
+The ESP32 has only limited memory. If you are using WiFi, BLE and lvgl at the same time, you quickly run into memory issues.
+
+Please see this very detailed discussion about [memory usage and optimization](https://github.com/CoretechR/OMOTE/discussions/59), if you are interested. If you are only interested in the most important results of this analysis, please stay here, and continue reading.
+
+## How memory optimization is done
+The conclusion of the memory analysis is that you cannot have all the GUIs in memory at the same time. To keep memory usage low, OMOTE always has only three GUIs in memory at the same time. The visible GUI is always the one in the middle. Since during swiping you can already see the previous or next GUI, these two also need to be in memory. As soon as the swiping animation ended, all GUIs are deleted and the next three are created, with the new visible one in the middle.
+
+It has been put a lot of effort into achieving this dynamic recreation of GUIs in a way that it is not recognizable by the user. It is not 100% perfect, but almost :smile: The big advantage of this approach is that in practice you are almost not limited in the number of GUIs you want to have. In tests 100 GUIs worked without any problem. Of course, the size of the flash where the program code is and other things are also limiting, but in reality, you should be able to have all the GUIs you want to have.
+
+Of course, the three GUIs being in memory must not become so big that these three don't fit into memory.
+
+## How to see how much memory is used
+
+There are two ways to get memory statstics:
+1. on the serial output you get detailed information about memory usage every 5 sec
+2. a small status text at top of the screen, updated every second, colored in red if resources are running out
+
+To activate the status text on the screen, simply go the settings GUI and scroll to the bottom.
+
+<img width="300" alt="memory status text" src="https://github.com/KlausMu/OMOTE/assets/14290221/c22789a4-9a98-4e85-aa48-0dc8386c76c7">
+
+The first is "freep heap"/"total heap", the second is "free lvgl memory"/"total lvgl memory".
+
+There are two things you must observe:
+* lvgl memory must never exceed the fixed memory limit lvgl has (32k by default)
+* ESP32 free heap should stay big enough for memory peaks Wifi or BLE need
+
+Whenever lvgl memory is used more than 80%, the corresponding label turns red.
+Whenever ESP32 free heap will be below a certain threshold, the corresponding label turns red.
+The thresholds for the ESP32 heap are 15.000 bytes if WiFi and BLE are turned on and 5.000 bytes if both are deactivated. You can change these thresholds in file `memoryUsage.cpp`
+
+## How to optimize the size of lvgl static memory and ESP32 heap
+What can you do if lvgl memory is getting low:
+* reduce the number of widgets on the GUIs
+* increase lvgl static memory (but to the cost of less ESP32 heap)
+
+What can you do if ESP32 heap is getting low:
+* reduce lvgl static memory, if possible (`-D LV_MEM_SIZE=` in `platformio.ini`)
+* deactivate WiFi and MQTT if possible
+* deactivate BLE and use the [ESP32 emulating a hardware keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard)
+* use only one draw buffer for lvgl, this saves 15360 bytes RAM. Comment out `#define useTwoBuffersForlvgl` in file `guiBase.h`
 
 # Architectural overview
+This section is only for those who want to understand how everything works behind the scenes. It is not necessary to use and adapt the software to your needs.
+
 The software is divided into components which have only loose coupling, following the MVP pattern.
 ## commandHandler
 * devices register at startup at the commandHandler with the commands they can execute
@@ -163,39 +245,22 @@ The software is divided into components which have only loose coupling, followin
 * hardware keys already have been explained in detail above 
 
 ## components involved at setup
-<img width="965" alt="01componentsAtStartup_b" src="https://github.com/KlausMu/OMOTE/assets/14290221/f2459011-60b4-43bc-9755-1a38ccb58e9c">
+<img width="965" alt="components involved at setup" src="https://github.com/KlausMu/OMOTE/assets/14290221/f2459011-60b4-43bc-9755-1a38ccb58e9c">
 
 ## components involved for executing a simple command triggered by a hardware key
-<img width="965" alt="02componentsForSimpleCommand_c" src="https://github.com/KlausMu/OMOTE/assets/14290221/40ee66c4-5d7f-4cd6-9c91-1406d2ae1604">
+<img width="965" alt="components involved for simple command" src="https://github.com/KlausMu/OMOTE/assets/14290221/40ee66c4-5d7f-4cd6-9c91-1406d2ae1604">
 
 ## components involved for executing a scene switch
-<img width="965" alt="03componentsForSceneSwitching_c" src="https://github.com/KlausMu/OMOTE/assets/14290221/a6c35cf0-795d-45b9-8b8f-e5a536d6f33f">
+<img width="965" alt="components involved for scene" src="https://github.com/KlausMu/OMOTE/assets/14290221/a6c35cf0-795d-45b9-8b8f-e5a536d6f33f">
 
-# How to
+# Additional notes, in most cases not necessary to know
+Is anything needed in this section?
+to be done ...
 
-## add WiFi credentials
-Copy file `secrets_override_example.h` to file `secrets_override.h`. This file will never by under version control, so you can safely put your secrets in this file.
-
-## register new device
-* create new folder, similar to `device_samsungTV`
-* take an existing device as template and copy e.g. the two files from `device_samsungTV` to your new folder and rename files
-* rename function `register_device_samsung()`
-* list all the available commands in the header file
-* register the commands in the cpp file
-* register device in `main.cpp` with a call to `register_device_*()`
-* if you need a different kind if IR code to be sent which is currently not supported, add it to `enum commandHandlers` or ask for support
-
-## register new gui
-* take an existing gui as template and copy the two files (.h and .cpp)
-* if the new gui is specific for a single device, then place the files in the same folder as the device
-* if the new gui is for more than one device or not related at all to a device, place it in folder `gui_general_and_keys`
-* rename function `register_gui_*`
-* register device in `main.cpp` with a call to `register_gui_*()`
-
-## register a scene
-* take an existing scene as template and copy the two files (.h and .cpp)
-* place them in folder `scenes`
-* rename function `register_scene_*`
-* define scene specific overrides for the hardware keys
-* define start and end sequences for the scene
-* register scene in `main.cpp` with a call to `register_scene_*()`
+# ToDo list
+- [x] documentation on how to understand, to use and to modify the code. Is there anything special you want me to explain? I will write a page than can be published in the github wiki
+- [x] memory optimization of lvgl. This is indeed a major task, and e.g. for the sliding event I still need a solution. But it is important, because with wifi and ble enabled you will quickly get memory issues
+- [ ] simulator for creating pages in windows (and Linux?)
+- [ ] scene selector page as start page
+- [ ] available gui pages based on the currently active scene. Hide pages not needed in a scene
+- [ ] make gui actions context sensitive for the currently active scene
