@@ -260,7 +260,7 @@ to be done ...
 # ToDo list
 - [x] documentation on how to understand, to use and to modify the code. Is there anything special you want me to explain? I will write a page than can be published in the github wiki
 - [x] memory optimization of lvgl. This is indeed a major task, and e.g. for the sliding event I still need a solution. But it is important, because with wifi and ble enabled you will quickly get memory issues
-- [ ] simulator for creating pages in windows (and Linux?)
+- [ ] simulator for creating pages in Windows and Linux
 - [ ] scene selector page as start page
 - [ ] available gui pages based on the currently active scene. Hide pages not needed in a scene
 - [ ] make gui actions context sensitive for the currently active scene
