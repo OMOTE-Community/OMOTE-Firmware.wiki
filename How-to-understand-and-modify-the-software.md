@@ -197,7 +197,7 @@ There are two ways to get memory statstics:
 
 To activate the status text on the screen, simply go the settings GUI and scroll to the bottom.
 
-<img width="300" alt="memory status text" src="https://github.com/KlausMu/OMOTE/assets/14290221/c22789a4-9a98-4e85-aa48-0dc8386c76c7">
+<img width="300" alt="memory status text" src="https://github.com/CoretechR/OMOTE/assets/14290221/defd630b-ec3a-4cdb-abff-0b30352eda06">
 
 The first is "freep heap"/"total heap", the second is "free lvgl memory"/"total lvgl memory".
 
@@ -245,13 +245,13 @@ The software is divided into components which have only loose coupling, followin
 * hardware keys already have been explained in detail above 
 
 ## components involved at setup
-<img width="965" alt="components involved at setup" src="https://github.com/KlausMu/OMOTE/assets/14290221/f2459011-60b4-43bc-9755-1a38ccb58e9c">
+<img width="965" alt="components involved at setup" src="https://github.com/CoretechR/OMOTE/assets/14290221/0075092d-17a6-4807-9702-89bce49b4350">
 
 ## components involved for executing a simple command triggered by a hardware key
-<img width="965" alt="components involved for simple command" src="https://github.com/KlausMu/OMOTE/assets/14290221/40ee66c4-5d7f-4cd6-9c91-1406d2ae1604">
+<img width="965" alt="components involved for simple command" src="https://github.com/CoretechR/OMOTE/assets/14290221/36081e72-45d9-45f9-a02c-693fbaaeedc2">
 
 ## components involved for executing a scene switch
-<img width="965" alt="components involved for scene" src="https://github.com/KlausMu/OMOTE/assets/14290221/a6c35cf0-795d-45b9-8b8f-e5a536d6f33f">
+<img width="965" alt="components involved for scene" src="https://github.com/CoretechR/OMOTE/assets/14290221/24d1350c-c34c-472f-bc1e-3b7a0c3b7e40">
 
 # Additional notes, in most cases not necessary to know
 Is anything needed in this section?
