@@ -155,7 +155,7 @@ sudo usbip detach -p "00"
 or any other number provided when using `usbip port`
 
 #### Troubleshooting
-If the device is available in WSL2 (`ls /dev/ttyUSB0`), but you don't have write access to it, you can change access rights with `sudo chmod a+rw /dev/ttyUSB0`. This needes to be repeated each time you connect the USB device.
+If the device is available in WSL2 (`ls /dev/ttyUSB0`), but you don't have write access to it, you can change access rights with `sudo chmod a+rw /dev/ttyUSB0`. This needs to be repeated each time you connect the USB device.
 
 You can also try to use `udev rules` which automatically set access rights for certain devices being connected to a Linux machine.
 
