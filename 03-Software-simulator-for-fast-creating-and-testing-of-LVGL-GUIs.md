@@ -28,7 +28,7 @@ Linux/WSL2, single file change | 55 sec | 2 sec
 Flashing the ESP32 needs 30 sec (included in the numbers above).
 
 ## How does it look like
-<img width="1000" alt="Windows Simulator" src="https://github.com/CoretechR/OMOTE/assets/14290221/fcd9bf7f-c4af-49d9-9ee9-16ecb3553182">
+<img width="700" alt="Windows Simulator" src="https://github.com/CoretechR/OMOTE/assets/14290221/fcd9bf7f-c4af-49d9-9ee9-16ecb3553182">
 
 ## How to set it up
 The simulator was tested with Windows 11, WSL2 (Ubuntu) and Ubuntu 22.04 (standalone).
