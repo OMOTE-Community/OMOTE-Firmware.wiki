@@ -46,7 +46,7 @@ running with | Linux, WSL2, Windows (MINGW64) | Windows (MINGW32)
 LVGL memory (default) | 64 k | 32 k (same as on ESP32)
 remarks | more memory is needed, which is not a problem, <br>but LVGL memory usage shows different values than on ESP32 | LVGL needs exactly the same memory as on the ESP32
 
-The example was recorded on Windows 11, using WSL2, and is real time.
+The example in the GIF above was recorded on Windows 11, using WSL2, and is in real time.
 
 But prior to the compile being successful, you have to install some software.
 
