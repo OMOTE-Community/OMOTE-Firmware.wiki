@@ -43,7 +43,7 @@ There are two environments available:
 &nbsp; | env:windows_linux_64bit | env:windows_linux_32bit
 ------------ | ------------- | -------------
 running with | Linux, WSL2, Windows (MINGW64) | Windows (MINGW32)
-LVGL memory (default) | 64 k | 32 k (same as on ESP32)
+LVGL memory (default) | 64k | 32k (same as on ESP32)
 remarks | more memory is needed, which is not a problem, <br>but LVGL memory usage shows different values than on ESP32 | LVGL needs exactly the same memory as on the ESP32
 
 The example in the GIF above was recorded on Windows 11, using WSL2, and is in real time.
@@ -69,7 +69,7 @@ The debugger `gdb` is only needed if you plan to debug the software. Try it and 
 You can install the packages both for MINGW64 and MINGW32, but you can only use one at the same time. Switching the environment in PlatformIO is not enough. For using the other compiler, you have to change the path and to restart Visual Studio Code. After restart, open a terminal in VSC and check if the path is correct.
 
 Choose `env:windows_linux_64bit` when using MINGW64, and `env:windows_linux_32bit` when using MINGW32.<br>
-`env:windows_linux_64bit` with MINGW32 works and will set LVGL memory to 64k.<br>
+`env:windows_linux_64bit` with MINGW32 works, but will set LVGL memory to 64k.<br>
 `env:windows_linux_32bit` with MINGW64 will **not** work and will lead to error messages from the linker. See comments in file `platformio.ini` for reasons.
 
 ### WSL2/Linux
