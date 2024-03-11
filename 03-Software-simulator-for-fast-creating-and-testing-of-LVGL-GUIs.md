@@ -16,7 +16,7 @@ What is not working in the simulator is anything where the ESP32 hardware is nee
 Sending MQTT messages is on the to do list, but not yet fully working.
 
 ## How fast is it
-Using the simulator saves a lot of time. And using WSL2/Linux over Windows also saves a lot of time (both for compiling the firmware and using the simulator). Later it will be briefly explained on how to setup WSL2.
+Using the simulator saves a lot of time. And using Linux/WSL2 over Windows also saves a lot of time (both for compiling the firmware and using the simulator). Later it will be briefly explained on how to setup WSL2.
 
 environment | ESP32, incl. flashing | simulator
 ------------ | ------------- | -------------
@@ -73,14 +73,14 @@ Choose `env:windows_linux_32bit` when using MINGW32.<br>
 `env:windows_linux_64bit` with MINGW32 works, but will set LVGL memory to 64k.<br>
 `env:windows_linux_32bit` with MINGW64 will **not** work and will lead to error messages from the linker. See comments in file `platformio.ini` for reasons.
 
-### WSL2/Linux
+### Linux/WSL2
 * Install the following packages
   * sudo apt install git
   * sudo apt install gcc
   * sudo apt install g++
   * sudo apt install libsdl2-dev
 
-Only choose `env:windows_linux_64bit`. 32 bit will not work, because default installations of WSL2 and Linux are 64 bit.
+Only choose `env:windows_linux_64bit`. 32 bit will not work, because default installations of Linux and WSL2 are 64 bit.
 
 # How to setup WSL2
 This section is only for Windows users.
@@ -168,4 +168,4 @@ All code in folder "src" is not depending on a specific hardware or compiler and
 
 All access to the hardware has to go through the file "src\applicationInternal\hardware\hardwarePresenter.cpp". This file includes the file "hardware\hardwareLayer.h". In this file, the magic happens.
 
-Depending on if you are compiling the firmware for an ESP32, or if you want to use the simulator on Linux/Windows, the correct hardware related files are included.<br>All files in folder "hardware\ESP32" are for the ESP32 (including a lot of Arduino related code).<br>All files in folder "hardware\windows_linux" are for Windows/WSL2/Linux (having no Arduino related code at all).
+Depending on if you are compiling the firmware for an ESP32, or if you want to use the simulator on Windows/WSL2/Linux, the correct hardware related files are included.<br>All files in folder "hardware\ESP32" are for the ESP32 (including a lot of Arduino related code).<br>All files in folder "hardware\windows_linux" are for Windows/WSL2/Linux (having no Arduino related code at all).
