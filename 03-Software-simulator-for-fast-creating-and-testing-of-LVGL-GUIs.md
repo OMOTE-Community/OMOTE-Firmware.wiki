@@ -1,3 +1,46 @@
+## How to setup WSL2
+This section is only for Windows users.
+
+WSL2 is not directly related to OMOTE or the LVGL simulator, nor is it needed. But because of the much higher compiler speed (factor 6-8 compared to Windows) it might be worth for you having a look.
+
+* Install WSL2: https://learn.microsoft.com/en-us/windows/wsl/install<br>Basically it is just the following Powershell commands:
+  * wsl --install
+  * wsl --install Ubuntu
+* Read [Developing in WSL](https://code.visualstudio.com/docs/remote/wsl) to understand how it works. In short, it works like this:
+  * Visual Studio Code is running on Windows
+  * a "Visual Studio Code Server" is automatically installed in WSL2 (or any other Linux machine you connect to with SSH)
+  * files, compiler, debugger and all other tools are running in WSL2
+  * Visual Studio Code in Windows is only the frontend to it
+* Install some VSC extensions. A good start is:
+  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl
+  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh
+* You can also try these VSC extensions:
+  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh-edit
+  * https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer
+  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack
+
+If you want to flash your firmware on the ESP32, the USB port from windows has to be made available in WSL2.
+Linux has a tool called USBIP, which can provide an attached USB device via an IP connection to a different machine (WSL2, virtual machine, remote machine on same network, ...) Your windows machine is the "USB/IP server daemon", and WSL2 is the "USB/IP client".
+
+First you need to install the [USBIP server software for Windows](https://github.com/dorssel/usbipd-win).
+
+Following are the most important steps to do. If you need more detailed information, please read the documentation.
+
+You need to bind the **attached OMOTE** once **with adminstrator privileges**
+* usbipd list
+* usbipd bind --busid=<BUSID>
+After this first attach, the rest can be done without adminstrator privileges.
+
+There are two ways to attach the OMOTE to WSL2
+**** from Windows
+usbipd attach --wsl --busid=<BUSID>
+or
+usbipd attach --wsl --busid=<BUSID> --auto-attach
+to automatically re-attach when the device is detached or unplugged.
+
+
+
+
 ## What the simulator can do
 If you adjust the software to your needs, most likely you will need several iterations. Each time you have to compile the firmware, upload it to your ESP32 and test the result. Especially creating the LVGL screens is new to most of the users, so a lot of iterations are needed.
 
@@ -30,4 +73,54 @@ Flashing the ESP32 needs 30 sec (included in the numbers above).
 ## How does it look like
 <img width="1000" alt="Windows Simulator" src="https://github.com/CoretechR/OMOTE/assets/14290221/fcd9bf7f-c4af-49d9-9ee9-16ecb3553182">
 
+## How to set it up
+The simulator was tested with Windows 11, WSL2 and Ubuntu 22.04.
+In PlatformIO IDE, you have to
+* choose the PlatformIO environment you want to use
+* wait until PlatformIO has switched the environment. This may take some time if you never used this environment before
+* click on `Build` or `Upload`
+<img width="1000" alt="PlatformIOEnvironment" src="https://github.com/CoretechR/OMOTE/assets/14290221/9dc9e600-026f-4f43-9376-cd5f7223eb88">
+
+There are two environments available:
+
+&nbsp; | env:windows_linux_64bit | env:windows_linux_32bit
+------------ | ------------- | -------------
+running with | Linux, WSL2, Windows (MINGW64) | Windows (MINGW32)
+LVGL memory (default) | 64 k | 32 k (same as on ESP32)
+remarks | more memory is needed, which is not a problem, <br>but LVGL memory usage shows different values than on ESP32 | LVGL needs exactly the same memory as on the ESP32
+
+The example was recorded on Windows 11, using WSL2, and is real time.
+
+But prior to the compile being successful, you have to install some software.
+
+### Windows
+* Go to [MSYS2](https://www.msys2.org/), download the installer (tested with `msys2-x86_64-20240113.exe`) and install MSYS2.
+* The next steps depend on if you plan to use 64 bit or 32 bit
+
+&nbsp; | 64 bit | 32 bit
+------------ | ------------- | -------------
+add the following paths<br>to your environment variable PATH | C:\msys64\usr\bin<br>C:\msys64\mingw64\bin | C:\msys64\usr\bin<br>C:\msys64\mingw32\bin
+go to Windows start menu and start a shell| "MSYS2 MINGW64" | "MSYS2 MINGW32"
+in the MINGW shell, install<br>the following packages | pacman -S mingw-w64-x86_64-gcc<br>pacman -S mingw-w64-x86_64-gdb<br>pacman -S mingw-w64-x86_64-SDL2 | pacman -S mingw-w64-i686-gcc<br>pacman -S mingw-w64-i686-gdb <br>pacman -S mingw-w64-i686-SDL2
+
+* **you need to restart Visual Studio Code so that the changed path is recognized. After restart, open a terminal in VSC and check if the path is correct**
+
+The debugger `gdb` is only needed if you plan to debug the software. Try it and see if it is helpful for you:
+
+<img width="1000" alt="Debugging" src="https://github.com/CoretechR/OMOTE/assets/14290221/67d085a0-5f67-4bdc-8088-b5b57216a568">
+
+You can install the packages both for MINGW64 and MINGW32, but you can only use one at the same time. Switching the environment in PlatformIO is not enough. For using the other compiler, you have to change the path and to restart Visual Studio Code. After restart, open a terminal in VSC and check if the path is correct.
+
+Choose `env:windows_linux_64bit` when using MINGW64, and `env:windows_linux_32bit` when using MINGW32.<br>
+`env:windows_linux_64bit` with MINGW32 works and will set LVGL memory to 64k.<br>
+`env:windows_linux_32bit` with MINGW64 will **not** work and will lead to error messages from the linker. See comments in file `platformio.ini` for reasons.
+
+### WSL2/Linux
+* Install the following packages
+  * sudo apt install git
+  * sudo apt install gcc
+  * sudo apt install g++
+  * sudo apt install libsdl2-dev
+
+Only choose `env:windows_linux_64bit`. 32 bit will not work, because default installations of WSL2 and Linux are 64 bit.
 
