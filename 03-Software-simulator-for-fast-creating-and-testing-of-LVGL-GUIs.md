@@ -1,46 +1,3 @@
-## How to setup WSL2
-This section is only for Windows users.
-
-WSL2 is not directly related to OMOTE or the LVGL simulator, nor is it needed. But because of the much higher compiler speed (factor 6-8 compared to Windows) it might be worth for you having a look.
-
-* Install WSL2: https://learn.microsoft.com/en-us/windows/wsl/install<br>Basically it is just the following Powershell commands:
-  * wsl --install
-  * wsl --install Ubuntu
-* Read [Developing in WSL](https://code.visualstudio.com/docs/remote/wsl) to understand how it works. In short, it works like this:
-  * Visual Studio Code is running on Windows
-  * a "Visual Studio Code Server" is automatically installed in WSL2 (or any other Linux machine you connect to with SSH)
-  * files, compiler, debugger and all other tools are running in WSL2
-  * Visual Studio Code in Windows is only the frontend to it
-* Install some VSC extensions. A good start is:
-  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl
-  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh
-* You can also try these VSC extensions:
-  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh-edit
-  * https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer
-  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack
-
-If you want to flash your firmware on the ESP32, the USB port from windows has to be made available in WSL2.
-Linux has a tool called USBIP, which can provide an attached USB device via an IP connection to a different machine (WSL2, virtual machine, remote machine on same network, ...) Your windows machine is the "USB/IP server daemon", and WSL2 is the "USB/IP client".
-
-First you need to install the [USBIP server software for Windows](https://github.com/dorssel/usbipd-win).
-
-Following are the most important steps to do. If you need more detailed information, please read the documentation.
-
-You need to bind the **attached OMOTE** once **with adminstrator privileges**
-* usbipd list
-* usbipd bind --busid=<BUSID>
-After this first attach, the rest can be done without adminstrator privileges.
-
-There are two ways to attach the OMOTE to WSL2
-**** from Windows
-usbipd attach --wsl --busid=<BUSID>
-or
-usbipd attach --wsl --busid=<BUSID> --auto-attach
-to automatically re-attach when the device is detached or unplugged.
-
-
-
-
 ## What the simulator can do
 If you adjust the software to your needs, most likely you will need several iterations. Each time you have to compile the firmware, upload it to your ESP32 and test the result. Especially creating the LVGL screens is new to most of the users, so a lot of iterations are needed.
 
@@ -124,3 +81,82 @@ Choose `env:windows_linux_64bit` when using MINGW64, and `env:windows_linux_32bi
 
 Only choose `env:windows_linux_64bit`. 32 bit will not work, because default installations of WSL2 and Linux are 64 bit.
 
+## How to setup WSL2
+This section is only for Windows users.
+
+WSL2 is not directly related to OMOTE or the LVGL simulator, nor is it needed. But because of the much higher compiler speed (factor 6-8 compared to Windows) it might be worth for you having a look.
+
+* Install WSL2: https://learn.microsoft.com/en-us/windows/wsl/install<br>Basically it is just the following Powershell commands:
+  * wsl --install
+  * wsl --install Ubuntu
+* Read [Developing in WSL](https://code.visualstudio.com/docs/remote/wsl) to understand how it works. In short, it works like this:
+  * Visual Studio Code is running on Windows
+  * a "Visual Studio Code Server" is automatically installed in WSL2 (or any other Linux machine you connect to with SSH)
+  * files, compiler, debugger and all other tools are running in WSL2
+  * Visual Studio Code in Windows is only the frontend to it
+* Install some VSC extensions. A good start is:
+  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl
+  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh
+* You can also try these VSC extensions:
+  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh-edit
+  * https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer
+  * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack
+
+### Attach USB device to WSL2
+This is the hardest part.
+
+If you want to flash your firmware to the ESP32, the USB port from windows has to be made available in WSL2.
+
+Linux has a tool called USBIP, which can provide an attached USB device via an IP connection to a different machine. 
+
+Your windows machine is the "USB/IP server daemon", and WSL2 is the "USB/IP client" (could also be a Hyper-V guest).
+
+First you need to install the [USBIP server software for Windows](https://github.com/dorssel/usbipd-win).
+
+Following are the most important steps to do. If you need more detailed information, please read the documentation.
+#### Bind your USB port (needed only once)
+You need to bind the **attached OMOTE** once **with adminstrator privileges** in Powershell or Command Prompt.
+* usbipd list
+* usbipd bind --busid=\<BUSID\>
+
+After this initial bind, the rest can be done without adminstrator privileges.
+
+#### Way 1: attach the USB port to WSL *from Windows*
+There are two ways to attach the OMOTE to WSL2. From Windows you have to use:
+```
+usbipd attach --wsl --busid=<BUSID>
+or
+usbipd attach --wsl --busid=<BUSID> --auto-attach
+```
+Use `--auto-attach` to automatically re-attach when the device is detached or unplugged.
+
+If you attach the OMOTE, you get a mesage like
+```
+usbipd: info: Using WSL distribution 'Ubuntu' to attach; the device will be available in all WSL 2 distributions.
+usbipd: info: Using IP address <your IP address> to reach the host.
+```
+Go to WSL2 and check with `ls /dev/ttyUSB0` if the USB port is now available in WSL2.
+
+You can detach the device from Windows with `usbipd detach --busid=<BUSID>`
+
+#### Way 2: attach the USB port to WSL2 *from WSL2*
+Sometimes, especially if you have several WSL2 distros and/or Hyper-V guests, the USB device is not automatically available in the distro you want to have it. If so, go into your WSL2 distro and do
+```
+usbip list --remote=<your IP address>
+sudo usbip attach --remote=<your IP address> --busid=<BUSID>
+```
+Check with `usbip port` and `ls /dev/ttyUSB0` if the USB port is now available in WSL2.
+
+You can detach the device from WSL with
+```
+usbip port
+sudo usbip detach -p "00"
+```
+or any other number provided when using `usbip port`
+
+#### Troubleshooting
+If the device is available in WSL2 (`ls /dev/ttyUSB0`), but you don't have write access to it, you can change access rights with `sudo chmod a+rw /dev/ttyUSB0`. This needes to be repeated each time you connect the USB device.
+
+You can also try to use `udev rules` which automatically set access rights for certain devices being connected to a Linux machine.
+
+If I remember correctly, I installed [PlatformIO Core (CLI)](https://docs.platformio.org/en/stable/core/index.html) in WSL2 with the installer script (without the Visual Studio Code IDE, VSC will run on Windows) which automatically installed a bunch of `udev rules`. All known ESP32 devices were from that on automatically available with write access without having to use `sudo chmod a+rw /dev/ttyUSB0` anymore.
