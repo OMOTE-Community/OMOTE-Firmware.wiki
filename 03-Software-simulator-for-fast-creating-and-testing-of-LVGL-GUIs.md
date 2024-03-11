@@ -48,7 +48,7 @@ remarks | more memory is needed, which is not a problem, <br>but LVGL memory usa
 
 The example in the GIF above was recorded on Windows 11, using WSL2, and is in real time.
 
-But prior to the compile being successful, you have to install some software.
+But prior to the compiler being successful, you have to install some software.
 
 ### Windows
 * Go to [MSYS2](https://www.msys2.org/), download the installer (tested with `msys2-x86_64-20240113.exe`) and install MSYS2.
