@@ -121,7 +121,7 @@ You need to bind the **attached OMOTE** once **with administrative privileges** 
 
 After this initial bind, the rest can be done without administrative privileges.
 
-#### Way 1: attach the USB port to WSL *from Windows*
+#### Way 1: attach the USB port to WSL2 *from Windows*
 There are two ways to attach the OMOTE to WSL2. From Windows you have to use:
 ```
 usbipd attach --wsl --busid=<BUSID>
@@ -147,7 +147,7 @@ sudo usbip attach --remote=<your IP address> --busid=<BUSID>
 ```
 Check with `usbip port` and `ls /dev/ttyUSB0` if the USB port is now available in WSL2.
 
-You can detach the device from WSL with
+You can detach the device from WSL2 with
 ```
 usbip port
 sudo usbip detach -p "00"
