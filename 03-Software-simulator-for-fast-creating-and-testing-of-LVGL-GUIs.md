@@ -87,6 +87,7 @@ This section is only for Windows users.
 
 WSL2 is not directly related to OMOTE or the LVGL simulator, nor is it needed. But because of the much higher compiler speed (factor 6-8 compared to Windows) it might be worth for you having a look.
 
+## Installation of WSL2 and how to use it
 * Install WSL2: https://learn.microsoft.com/en-us/windows/wsl/install<br>Basically it is just the following Powershell commands:
   * wsl --install
   * wsl --install Ubuntu
