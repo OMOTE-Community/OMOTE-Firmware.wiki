@@ -1,4 +1,4 @@
-## What the simulator can do
+# What the simulator can do
 If you adjust the software to your needs, most likely you will need several iterations. Each time you have to compile the firmware, upload it to your ESP32 and test the result. Especially creating the LVGL screens is new to most of the users, so a lot of iterations are needed.
 
 This is where the software simulator comes in place. You can compile and run the OMOTE code on your local Windows or Linux machine, showing the LVGL screen. Exactly the same code is used in the simulator as when you compile the firmware.
@@ -30,7 +30,7 @@ Flashing the ESP32 needs 30 sec (included in the numbers above).
 ## How does it look like
 <img width="700" alt="Windows Simulator" src="https://github.com/CoretechR/OMOTE/assets/14290221/fcd9bf7f-c4af-49d9-9ee9-16ecb3553182">
 
-## How to set it up
+# How to set it up
 The simulator was tested with Windows 11, WSL2 (Ubuntu) and Ubuntu 22.04 (standalone).
 In PlatformIO IDE, you have to
 * choose the PlatformIO environment you want to use
