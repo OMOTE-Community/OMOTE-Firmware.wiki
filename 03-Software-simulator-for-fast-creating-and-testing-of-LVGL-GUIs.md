@@ -115,11 +115,11 @@ First you need to install the [USBIP server software for Windows](https://github
 
 Following are the most important steps to do. If you need more detailed information, please read the documentation.
 #### Bind your USB port (needed only once)
-You need to bind the **attached OMOTE** once **with adminstrator privileges** in Powershell or Command Prompt.
+You need to bind the **attached OMOTE** once **with administrative privileges** in Powershell or Command Prompt.
 * usbipd list
 * usbipd bind --busid=\<BUSID\>
 
-After this initial bind, the rest can be done without adminstrator privileges.
+After this initial bind, the rest can be done without administrative privileges.
 
 #### Way 1: attach the USB port to WSL *from Windows*
 There are two ways to attach the OMOTE to WSL2. From Windows you have to use:
