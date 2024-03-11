@@ -68,7 +68,8 @@ The debugger `gdb` is only needed if you plan to debug the software. Try it and 
 
 You can install the packages both for MINGW64 and MINGW32, but you can only use one at the same time. Switching the environment in PlatformIO is not enough. For using the other compiler, you have to change the path and to restart Visual Studio Code. After restart, open a terminal in VSC and check if the path is correct.
 
-Choose `env:windows_linux_64bit` when using MINGW64, and `env:windows_linux_32bit` when using MINGW32.<br>
+Choose `env:windows_linux_64bit` when using MINGW64.<br>
+Choose `env:windows_linux_32bit` when using MINGW32.<br>
 `env:windows_linux_64bit` with MINGW32 works, but will set LVGL memory to 64k.<br>
 `env:windows_linux_32bit` with MINGW64 will **not** work and will lead to error messages from the linker. See comments in file `platformio.ini` for reasons.
 
