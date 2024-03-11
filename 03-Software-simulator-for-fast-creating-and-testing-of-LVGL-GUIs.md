@@ -82,7 +82,7 @@ Choose `env:windows_linux_32bit` when using MINGW32.<br>
 
 Only choose `env:windows_linux_64bit`. 32 bit will not work, because default installations of WSL2 and Linux are 64 bit.
 
-## How to setup WSL2
+# How to setup WSL2
 This section is only for Windows users.
 
 WSL2 is not directly related to OMOTE or the LVGL simulator, nor is it needed. But because of the much higher compiler speed (factor 6-8 compared to Windows) it might be worth for you having a look.
@@ -103,7 +103,7 @@ WSL2 is not directly related to OMOTE or the LVGL simulator, nor is it needed. B
   * https://marketplace.visualstudio.com/items?itemName=ms-vscode.remote-explorer
   * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack
 
-### Attach USB device to WSL2
+## Attach USB device to WSL2
 This is the hardest part.
 
 If you want to flash your firmware to the ESP32, the USB port from windows has to be made available in WSL2.
@@ -115,14 +115,14 @@ Your windows machine is the "USB/IP server daemon", and WSL2 is the "USB/IP clie
 First you need to install the [USBIP server software for Windows](https://github.com/dorssel/usbipd-win).
 
 Following are the most important steps to do. If you need more detailed information, please read the documentation.
-#### Bind your USB port (needed only once)
+### Bind your USB port (needed only once)
 You need to bind the **attached OMOTE** once **with administrative privileges** in Powershell or Command Prompt.
 * usbipd list
 * usbipd bind --busid=\<BUSID\>
 
 After this initial bind, the rest can be done without administrative privileges.
 
-#### Way 1: attach the USB port to WSL2 *from Windows*
+### Way 1: attach the USB port to WSL2 *from Windows*
 There are two ways to attach the OMOTE to WSL2. From Windows you have to use:
 ```
 usbipd attach --wsl --busid=<BUSID>
@@ -140,7 +140,7 @@ Go to WSL2 and check with `ls /dev/ttyUSB0` if the USB port is now available in 
 
 You can detach the device from Windows with `usbipd detach --busid=<BUSID>`
 
-#### Way 2: attach the USB port to WSL2 *from WSL2*
+### Way 2: attach the USB port to WSL2 *from WSL2*
 Sometimes, especially if you have several WSL2 distros and/or Hyper-V guests, the USB device is not automatically available in the distro you want to have it. If so, go into your WSL2 distro and do
 ```
 usbip list --remote=<your IP address>
@@ -155,7 +155,7 @@ sudo usbip detach -p "00"
 ```
 or any other number provided when using `usbip port`
 
-#### Troubleshooting
+### Troubleshooting
 If the device is available in WSL2 (`ls /dev/ttyUSB0`), but you don't have write access to it, you can change access rights with `sudo chmod a+rw /dev/ttyUSB0`. This needs to be repeated each time you connect the USB device.
 
 You can also try to use `udev rules` which automatically set access rights for certain devices being connected to a Linux machine.
