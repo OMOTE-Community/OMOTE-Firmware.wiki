@@ -31,7 +31,7 @@ Flashing the ESP32 needs 30 sec (included in the numbers above).
 <img width="1000" alt="Windows Simulator" src="https://github.com/CoretechR/OMOTE/assets/14290221/fcd9bf7f-c4af-49d9-9ee9-16ecb3553182">
 
 ## How to set it up
-The simulator was tested with Windows 11, WSL2 and Ubuntu 22.04.
+The simulator was tested with Windows 11, WSL2 (Ubuntu) and Ubuntu 22.04 (standalone).
 In PlatformIO IDE, you have to
 * choose the PlatformIO environment you want to use
 * wait until PlatformIO has switched the environment. This may take some time if you never used this environment before
