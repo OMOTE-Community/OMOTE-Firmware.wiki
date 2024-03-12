@@ -86,6 +86,15 @@ Choose `env:windows_linux_32bit` when using MINGW32.<br>
 
 Always choose `env:windows_linux_64bit`. 32 bit will not work, because default installations of Linux and WSL2 are 64 bit.
 
+# How switching between ESP32 and the simulator works
+All code in folder `src\` is not depending on a specific hardware or compiler and almost not on the Arduino framework. Only `Serial.print` statements, `delay()` and `millis()` are still allowed in the code in folder `src\`.
+
+In case of the simulator, the remaining Arduino related code in folder `src\` is mocked with file `src\applicationInternal\hardware\arduinoLayer.cpp`
+
+All access to the hardware has to be done in file `src\applicationInternal\hardware\hardwarePresenter.cpp`. This file includes the file `hardware\hardwareLayer.h`. In this header file, the magic happens.
+
+Depending on if you are compiling the firmware for an ESP32, or if you want to use the simulator on Windows/WSL2/Linux, the correct hardware related header files are included.<br>All files in folder `hardware\ESP32\` are for the ESP32 - including a lot of Arduino related code.<br>All files in folder `hardware\windows_linux\` are for Windows/WSL2/Linux - having no Arduino related code at all.
+
 # How to setup WSL2
 This section is only for Windows users.
 
@@ -166,12 +175,3 @@ If the device is available in WSL2 (`ls /dev/ttyUSB0`), but you don't have write
 You can also try to use `udev rules` which automatically set access rights for certain devices being connected to a Linux machine.
 
 If I remember correctly, I installed [PlatformIO Core (CLI)](https://docs.platformio.org/en/stable/core/index.html) in WSL2 with the installer script (without the Visual Studio Code IDE, VSC will run on Windows) which automatically installed a bunch of `udev rules`. From that on, all known ESP32 devices were automatically available with write access without having to use `sudo chmod a+rw /dev/ttyUSB0` anymore.
-
-# How switching between ESP32 and the simulator works
-All code in folder `src\` is not depending on a specific hardware or compiler and almost not on the Arduino framework. Only `Serial.print` statements, `delay()` and `millis()` are still allowed in the code in folder `src\`.
-
-In case of the simulator, the remaining Arduino related code in folder `src\` is mocked with file `src\applicationInternal\hardware\arduinoLayer.cpp`
-
-All access to the hardware has to be done in file `src\applicationInternal\hardware\hardwarePresenter.cpp`. This file includes the file `hardware\hardwareLayer.h`. In this header file, the magic happens.
-
-Depending on if you are compiling the firmware for an ESP32, or if you want to use the simulator on Windows/WSL2/Linux, the correct hardware related header files are included.<br>All files in folder `hardware\ESP32\` are for the ESP32 - including a lot of Arduino related code.<br>All files in folder `hardware\windows_linux\` are for Windows/WSL2/Linux - having no Arduino related code at all.
