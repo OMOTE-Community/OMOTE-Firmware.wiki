@@ -200,10 +200,10 @@ Important: If you are creating new guis, you may find it difficult and time cons
 * take an existing scene as template and copy the two files (.h and .cpp)
 * place them in folder `scenes/`
 * each scene must have a unique name which is defined in the .h file
-* rename the two functions `register_scene_*()` and `register_scene_*_commands()`
-* define scene specific overrides for the hardware keys in `register_scene_*_commands()`
-* define start and end sequences for the scene
-* register scene in `main.cpp` with a call to `register_scene_*_commands()` and `register_scene_*()`
+* rename the function `register_scene_*()`
+* define scene specific overrides for the hardware keys in `scene_setKeys_*()`
+* define start and end sequences for the scene `scene_start_sequence_*()` and `scene_end_sequence_*()`
+* register scene in `main.cpp` with a call to `register_scene_*()`
 * if you want to deactivate a scene, simply comment out the corresponding line in `main.cpp`
 
 ## register special commands
