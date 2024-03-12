@@ -129,7 +129,7 @@ In a scene file, you can override none of the keys, only some, or all. At runtim
 
 ### Touchscreen
 The touchscreen can also be used to get status information about devices or to send commands.
-The touchscreen is organized in so called tabs. You can swipe left or right to get to the next tab.
+The touchscreen is organized in so called tabs. You can swipe left or right to go to the next tab.
 
 If you want a specific action to happen, simply call the `commandHandler` like `executeCommand(SAMSUNG_POWER_OFF);` in the callback function of a GUI element (button, slider etc.). See one of the examples on how to do it, e.g. `guis\gui_smarthome.cpp.`
 
