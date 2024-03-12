@@ -95,6 +95,23 @@ All access to the hardware has to be done in file `src\applicationInternal\hardw
 
 Depending on if you are compiling the firmware for an ESP32, or if you want to use the simulator on Windows/WSL2/Linux, the correct hardware related header files are included.<br>All files in folder `hardware\ESP32\` are for the ESP32 - including a lot of Arduino related code.<br>All files in folder `hardware\windows_linux\` are for Windows/WSL2/Linux - having no Arduino related code at all.
 
+```
+hardware/
+├── ESP32/
+│   ├── lib/
+│   ├── include_hal_esp32.h
+│   └── ...
+├── windows_linux/
+│   ├── include_hal_windows_linux.h
+│   └── ...
+└── hardwareLayer.h
+
+src/
+└── applicationInternal/
+    └── hardware/
+        ├── arduinoLayer.cpp/.h
+        └── hardwarePresenter.cpp/.h
+```
 # How to setup WSL2
 This section is only for Windows users.
 
