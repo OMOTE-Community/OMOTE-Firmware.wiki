@@ -122,13 +122,14 @@ This is the hardest part.
 
 If you want to flash your firmware to the ESP32, the USB port from windows has to be made available in WSL2.
 
-Linux has a tool called USBIP, which can provide an attached USB device via an IP connection to a different machine. See [this nice picture](https://developer.ridgerun.com/wiki/index.php/How_to_setup_and_use_USB/IP) on how it works.
+Most Linux distributions provide a tool called USBIP, which can provide an attached USB device via an IP connection to a different machine. See [this nice picture](https://developer.ridgerun.com/wiki/index.php/How_to_setup_and_use_USB/IP) on how it works. And if you are interested, please also read the documentation from Microsoft on [how to connect USB devices to WSL2](https://learn.microsoft.com/en-us/windows/wsl/connect-usb).
 
 Your windows machine is the "USB/IP server daemon", and WSL2 is the "USB/IP client" (could also be a Hyper-V guest).
 
 First you need to install the [USBIP server software for Windows](https://github.com/dorssel/usbipd-win).
 
-Following are the most important steps to do. If you need more detailed information, please [read the documentation](https://github.com/dorssel/usbipd-win).
+Following are the most important steps to do. If you need more detailed information, please read the documentation linked above.
+
 ### Bind your USB port (needed only once)
 You need to bind the **attached OMOTE** once **with administrative privileges** in Powershell or Command Prompt.
 * usbipd list
