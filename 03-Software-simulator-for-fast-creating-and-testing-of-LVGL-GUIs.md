@@ -50,6 +50,8 @@ remarks | more memory is needed, which is not a problem, <br>but LVGL memory usa
 
 The example in the GIF above was recorded on Windows 11, using WSL2, and is in real time.
 
+Note that in this animated GIF the simulator is running on WSL2, but Visual Studio Code still runs on Windows. The simulator window looks slightly different than a native Windows window. Please read the section below about setting up WSL2 on how to do this.
+
 But prior to the compiler being successful, you have to install some software.
 
 ### Windows
@@ -64,7 +66,7 @@ in the MINGW shell, install<br>the following packages | pacman -S mingw-w64-x86_
 
 * **you need to restart Visual Studio Code so that the changed path is recognized. After restart, open a terminal in VSC and check if the path is correct**
 
-The debugger `gdb` is only needed if you plan to debug the software. Try it and see if it is helpful for you:
+The debugger `gdb` is only needed if you plan to debug the software. Try it and see if it is helpful for you. To me it is extremely helpful. Have you ever tried debugging ESP32 code? A nightmare.
 
 <img width="1000" alt="Debugging" src="https://github.com/CoretechR/OMOTE/assets/14290221/67d085a0-5f67-4bdc-8088-b5b57216a568">
 
@@ -82,12 +84,12 @@ Choose `env:windows_linux_32bit` when using MINGW32.<br>
   * sudo apt install g++
   * sudo apt install libsdl2-dev
 
-Only choose `env:windows_linux_64bit`. 32 bit will not work, because default installations of Linux and WSL2 are 64 bit.
+Always choose `env:windows_linux_64bit`. 32 bit will not work, because default installations of Linux and WSL2 are 64 bit.
 
 # How to setup WSL2
 This section is only for Windows users.
 
-WSL2 is not directly related to OMOTE or the LVGL simulator, nor is it needed. But because of the much higher compiler speed (factor 6-8 compared to Windows) it might be worth for you having a look.
+WSL2 is not directly related to OMOTE or the LVGL simulator, nor is it needed. But because of the much higher compiler speed (factor 3 for compiling ESP32 firmware, factor 6-8 for compiling the simulator, both compared to Windows) it might be worth for you having a look.
 
 ## Installation of WSL2 and how to use it
 * Install WSL2: https://learn.microsoft.com/en-us/windows/wsl/install<br>Basically it is just the following Powershell commands:
@@ -97,7 +99,7 @@ WSL2 is not directly related to OMOTE or the LVGL simulator, nor is it needed. B
   * Visual Studio Code is running on Windows
   * a "Visual Studio Code Server" is automatically installed in WSL2 (or any other Linux machine you connect to with SSH)
   * files, compiler, debugger and all other tools are running in WSL2
-  * Visual Studio Code on Windows is only the frontend to it
+  * Visual Studio Code runs on Windows and is only the frontend to it
 * Install some VSC extensions. A good start is:
   * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl
   * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh
@@ -111,13 +113,13 @@ This is the hardest part.
 
 If you want to flash your firmware to the ESP32, the USB port from windows has to be made available in WSL2.
 
-Linux has a tool called USBIP, which can provide an attached USB device via an IP connection to a different machine. 
+Linux has a tool called USBIP, which can provide an attached USB device via an IP connection to a different machine. See [this nice picture](https://developer.ridgerun.com/wiki/index.php/How_to_setup_and_use_USB/IP) on how it works.
 
 Your windows machine is the "USB/IP server daemon", and WSL2 is the "USB/IP client" (could also be a Hyper-V guest).
 
 First you need to install the [USBIP server software for Windows](https://github.com/dorssel/usbipd-win).
 
-Following are the most important steps to do. If you need more detailed information, please read the documentation.
+Following are the most important steps to do. If you need more detailed information, please [read the documentation](https://github.com/dorssel/usbipd-win).
 ### Bind your USB port (needed only once)
 You need to bind the **attached OMOTE** once **with administrative privileges** in Powershell or Command Prompt.
 * usbipd list
@@ -125,7 +127,7 @@ You need to bind the **attached OMOTE** once **with administrative privileges** 
 
 After this initial bind, the rest can be done without administrative privileges.
 
-### Way 1: attach the USB port to WSL2 *from Windows*
+### Way 1: *from Windows* - attach the USB port to WSL2
 There are two ways to attach the OMOTE to WSL2. From Windows you have to use:
 ```
 usbipd attach --wsl --busid=<BUSID>
@@ -143,7 +145,7 @@ Go to WSL2 and check with `ls /dev/ttyUSB0` if the USB port is now available in 
 
 You can detach the device from Windows with `usbipd detach --busid=<BUSID>`
 
-### Way 2: attach the USB port to WSL2 *from WSL2*
+### Way 2: *from WSL2* - attach the USB port to WSL2
 Sometimes, especially if you have several WSL2 distros and/or Hyper-V guests, the USB device is not automatically available in the distro you want to have it. If so, go into your WSL2 distro and do
 ```
 usbip list --remote=<your IP address>
@@ -163,11 +165,13 @@ If the device is available in WSL2 (`ls /dev/ttyUSB0`), but you don't have write
 
 You can also try to use `udev rules` which automatically set access rights for certain devices being connected to a Linux machine.
 
-If I remember correctly, I installed [PlatformIO Core (CLI)](https://docs.platformio.org/en/stable/core/index.html) in WSL2 with the installer script (without the Visual Studio Code IDE, VSC will run on Windows) which automatically installed a bunch of `udev rules`. All known ESP32 devices were from that on automatically available with write access without having to use `sudo chmod a+rw /dev/ttyUSB0` anymore.
+If I remember correctly, I installed [PlatformIO Core (CLI)](https://docs.platformio.org/en/stable/core/index.html) in WSL2 with the installer script (without the Visual Studio Code IDE, VSC will run on Windows) which automatically installed a bunch of `udev rules`. From that on, all known ESP32 devices were automatically available with write access without having to use `sudo chmod a+rw /dev/ttyUSB0` anymore.
 
 # How it works
-All code in folder "src" is not depending on a specific hardware or compiler and almost not on the Arduino framework. Only Serial.print statements, delay() and millis() are allowed. In case of the simulator, the remaining Arduino related code in folder "src" is mocked with file "src\applicationInternal\hardware\arduinoLayer.cpp"
+All code in folder `src\` is not depending on a specific hardware or compiler and almost not on the Arduino framework. Only `Serial.print` statements, `delay()` and `millis()` are still allowed in the code in folder `src\`.
 
-All access to the hardware has to go through the file "src\applicationInternal\hardware\hardwarePresenter.cpp". This file includes the file "hardware\hardwareLayer.h". In this file, the magic happens.
+In case of the simulator, the remaining Arduino related code in folder `src\` is mocked with file `src\applicationInternal\hardware\arduinoLayer.cpp`
 
-Depending on if you are compiling the firmware for an ESP32, or if you want to use the simulator on Windows/WSL2/Linux, the correct hardware related files are included.<br>All files in folder "hardware\ESP32" are for the ESP32 (including a lot of Arduino related code).<br>All files in folder "hardware\windows_linux" are for Windows/WSL2/Linux (having no Arduino related code at all).
+All access to the hardware has to go through the file `src\applicationInternal\hardware\hardwarePresenter.cpp`. This file includes the file `hardware\hardwareLayer.h`. In this file, the magic happens.
+
+Depending on if you are compiling the firmware for an ESP32, or if you want to use the simulator on Windows/WSL2/Linux, the correct hardware related files are included.<br>All files in folder `hardware\ESP32\` are for the ESP32 - including a lot of Arduino related code.<br>All files in folder `hardware\windows_linux\` are for Windows/WSL2/Linux - having no Arduino related code at all.
