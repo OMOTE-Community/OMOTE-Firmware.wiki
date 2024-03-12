@@ -271,6 +271,27 @@ The software is divided into components which have only loose coupling, followin
 ## keys
 * hardware keys already have been explained in detail above 
 
+## Folder structure for `applicationInternal`
+Here you can find the corresponding files in the workspace:
+```
+src/
+└── applicationInternal/
+    ├── gui/
+    │   ├── guiBase.cpp/.h
+    │   ├── guiMemoryOptimizer.cpp/.h
+    │   ├── guiRegistry.cpp/.h
+    │   └── guiStatusUpdate.cpp/.h
+    ├── hardware/
+    │   ├── arduinoLayer.cpp/.h
+    │   └── hardwarePresenter.cpp/.h
+    ├── scenes/
+    │   ├── sceneHandler.cpp/.h
+    │   └── sceneRegistry.cpp/.h
+    ├── commandHandler.cpp/.h
+    ├── keys.cpp/.h
+    └── memoryUsage.cpp/.h
+```
+
 ## components involved at setup
 <img width="965" alt="components involved at setup" src="https://github.com/CoretechR/OMOTE/assets/14290221/0075092d-17a6-4807-9702-89bce49b4350">
 
