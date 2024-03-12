@@ -271,7 +271,7 @@ The software is divided into components which have only loose coupling, followin
 ## keys
 * hardware keys already have been explained in detail above 
 
-## Folder structure for `applicationInternal`
+## folder structure for `applicationInternal/`
 Here you can find the corresponding files in the workspace:
 ```
 src/
