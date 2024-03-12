@@ -131,10 +131,10 @@ In a scene file, you can override none of the keys, only some, or all. At runtim
 The touchscreen can also be used to get status information about devices or to send commands.
 The touchscreen is organized in so called tabs. You can swipe left or right to get to the next tab.
 
-If you want a specific action to happen, simply call the `commandHandler` like `executeCommand(SAMSUNG_POWER_OFF);` in the callback function of a GUI element (button, slider etc.). See one of the examples on how to do it, e.g. `gui_smarthome.cpp.`
+If you want a specific action to happen, simply call the `commandHandler` like `executeCommand(SAMSUNG_POWER_OFF);` in the callback function of a GUI element (button, slider etc.). See one of the examples on how to do it, e.g. `guis\gui_smarthome.cpp.`
 
 Currently, we don't provide standard bindings and scene specific bindings for gui actions as we do for the hardware keys. This is something for the near future.
-But of course, you can trigger scene specific commands based on the currently active scene. You know at runtime which scene currently is active, so that you can do context specific actions. But it has to be done in code by yourself.
+But of course, you can trigger scene specific commands based on the currently active scene. You know at runtime which scene currently is active, so that you can do context specific actions. But it has to be done in code by yourself. See how it is done in `guis\gui_numpad.cpp.`
 
 OMOTE is using the [Light and Versatile Graphics Library](https://lvgl.io/). If you want to learn more about how to use lvgl, [this is a good starting point](https://docs.lvgl.io/8.3/overview/index.html).
 
