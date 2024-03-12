@@ -167,7 +167,7 @@ You can also try to use `udev rules` which automatically set access rights for c
 
 If I remember correctly, I installed [PlatformIO Core (CLI)](https://docs.platformio.org/en/stable/core/index.html) in WSL2 with the installer script (without the Visual Studio Code IDE, VSC will run on Windows) which automatically installed a bunch of `udev rules`. From that on, all known ESP32 devices were automatically available with write access without having to use `sudo chmod a+rw /dev/ttyUSB0` anymore.
 
-# How it works
+# How switching between ESP32 and the simulator works
 All code in folder `src\` is not depending on a specific hardware or compiler and almost not on the Arduino framework. Only `Serial.print` statements, `delay()` and `millis()` are still allowed in the code in folder `src\`.
 
 In case of the simulator, the remaining Arduino related code in folder `src\` is mocked with file `src\applicationInternal\hardware\arduinoLayer.cpp`
