@@ -175,31 +175,31 @@ The devices have separate folders for TVs, AV receivers, media players, and so o
 Copy file `secrets_override_example.h` to file `secrets_override.h`. This file will never by under version control, so you can safely put your secrets in this file.
 
 ## register new device
-* create new folder, similar to `device_samsungTV`
-* take an existing device as template and copy e.g. the two files from `device_samsungTV` to your new folder and rename files
-* rename function `register_device_samsung()`
+* create new folder, similar to `devices/TV/device_samsungTV/`
+* take an existing device as template and copy e.g. the two files from `device_samsungTV/` to your new folder and rename files
+* rename function `register_device_samsungTV()`
 * list all the available commands in the header file
 * register the commands in the cpp file
 * register device in `main.cpp` with a call to `register_device_*()`
-* if you need a different kind if IR code to be sent which is currently not supported, add it to `enum commandHandlers` or ask for support
+* if you need a different kind if IR code to be sent which is currently not supported, add it to `enum IRprotocols` in file `src/applicationInternal/hardware/hardwarePresenter.h` and also add it in `hardware/ESP32/infrared_sender_hal_esp32.cpp` or ask for support
 
 ## register new gui
 * take an existing gui as template and copy the two files (.h and .cpp)
 * if the new gui is specific for a single device, then place the files in the same folder as the device
-* if the new gui is for more than one device or not related at all to a device, place it in folder `gui_general_and_keys`
+* if the new gui is for more than one device or not related at all to a device, place it in folder `src/guis/`
 * each gui must have a unique name which is defined in the .h file
-* rename function `register_gui_*`
+* rename function `register_gui_*()`
 * register gui in `main.cpp` with a call to `register_gui_*()`
 * if you want to deactivate a gui, simply comment out the corresponding line in `main.cpp`
 
 ## register a scene
 * take an existing scene as template and copy the two files (.h and .cpp)
-* place them in folder `scenes`
+* place them in folder `scenes/`
 * each scene must have a unique name which is defined in the .h file
-* rename function `register_scene_*`
-* define scene specific overrides for the hardware keys
+* rename the two functions `register_scene_*()` and `register_scene_*_commands()`
+* define scene specific overrides for the hardware keys in `register_scene_*_commands()`
 * define start and end sequences for the scene
-* register scene in `main.cpp` with a call to `register_scene_*()`
+* register scene in `main.cpp` with a call to `register_scene_*_commands()` and `register_scene_*()`
 * if you want to deactivate a scene, simply comment out the corresponding line in `main.cpp`
 
 ## register special commands
