@@ -20,7 +20,7 @@ If you simply want to use this setup and to see how it looks like, then
 * copy file `secrets_override_example.h` to `secrets_override.h`
 * put in this file your WiFi credentials and the address of your MQTT broker
 * if you want to use WiFi, check if `-D ENABLE_WIFI_AND_MQTT=1` is set in `platformio.ini`
-* if you want to use the BLE keyboard, check if `-D ENABLE_BLUETOOTH=1` is set in `platformio.ini`, and if `#define ENABLE_KEYBOARD_BLE` is in file `device_keyboard_ble.h` 
+* if you want to use the BLE keyboard, check if `-D ENABLE_BLUETOOTH=1` and `-D ENABLE_KEYBOARD_BLE=1` is set in `platformio.ini`
 * compile the firmware and upload it to your OMOTE
 
 If you want to understand how to adjust the software to your needs, please continue reading the next sections.
