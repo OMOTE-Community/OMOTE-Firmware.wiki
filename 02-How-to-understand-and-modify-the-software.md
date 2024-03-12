@@ -94,7 +94,7 @@ enum repeatModes {
   SHORTorLONG,
 };
 ```
-A default definition for the hardware keys is provdided in `scenes\scene__defaultKeys.cpp` and looks like this:
+A default definition for the hardware keys is provdided in `scenes/scene__defaultKeys.cpp` and looks like this:
 ```
   key_repeatModes_default = {
                                                                                                              {KEY_OFF,   SHORT            },
@@ -124,17 +124,17 @@ A default definition for the hardware keys is provdided in `scenes\scene__defaul
 ```
 Remark: you can both use the command `COMMAND_UNKNOWN` or simply comment out the definition to have no definition for a key.
 
-For each scene, you can override the key definitions. Have a look in files `scenes\scene_allOff.cpp`, `scenes\scene_TV.cpp` etc. for an example.
+For each scene, you can override the key definitions. Have a look in files `scenes/scene_allOff.cpp`, `scenes/scene_TV.cpp` etc. for an example.
 In a scene file, you can override none of the keys, only some, or all. At runtime, a scene specific definition is used first. If not available, the default definition is taken. If no default definition is available, then no command is executed.
 
 ### Touchscreen
 The touchscreen can also be used to get status information about devices or to send commands.
 The touchscreen is organized in so called tabs. You can swipe left or right to go to the next tab.
 
-If you want a specific action to happen, simply call the `commandHandler` like `executeCommand(SAMSUNG_POWER_OFF);` in the callback function of a GUI element (button, slider etc.). See one of the examples on how to do it, e.g. `guis\gui_smarthome.cpp.`
+If you want a specific action to happen, simply call the `commandHandler` like `executeCommand(SAMSUNG_POWER_OFF);` in the callback function of a GUI element (button, slider etc.). See one of the examples on how to do it, e.g. `devices/misc/device_smarthome/gui_smarthome.cpp.`
 
 Currently, we don't provide standard bindings and scene specific bindings for gui actions as we do for the hardware keys. This is something for the near future.
-But of course, you can trigger scene specific commands based on the currently active scene. You know at runtime which scene currently is active, so that you can do context specific actions. But it has to be done in code by yourself. See how it is done in `guis\gui_numpad.cpp.`
+But of course, you can trigger scene specific commands based on the currently active scene. You know at runtime which scene currently is active, so that you can do context specific actions. But it has to be done in code by yourself. See how it is done in `guis/gui_numpad.cpp.`
 
 OMOTE is using the [Light and Versatile Graphics Library](https://lvgl.io/). If you want to learn more about how to use lvgl, [this is a good starting point](https://docs.lvgl.io/8.3/overview/index.html).
 
