@@ -94,37 +94,37 @@ enum repeatModes {
   SHORTorLONG,
 };
 ```
-A default definition for the hardware keys is provided in `sceneRegistry.cpp` and looks like this:
+A default definition for the hardware keys is provdided in `scenes\scene__defaultKeys.cpp` and looks like this:
 ```
-std::map<char, repeatModes> key_repeatModes_default {
-                                                                                              {'o', SHORT         },
-  {'=', SHORT         },          {'<', SHORTorLONG   },       {'p', SHORT         },         {'>', SHORTorLONG   },
-  {'c', SHORT         },                                                                      {'i', SHORT         },
-                                                {'u', SHORT         },
-                    {'l', SHORT         },      {'k', SHORT         },      {'r', SHORT         },
-                                                {'d', SHORT         },
-  {'b', SHORT         },                                                                      {'s', SHORT         },
-  {'+', SHORT_REPEATED},                        {'m', SHORT         },                        {'^', SHORT         },
-  {'-', SHORT_REPEATED},                        {'e', SHORT         },                        {'v', SHORT         },
-  {'1', SHORT         },          {'2', SHORT         },       {'3', SHORT          },        {'4', SHORT         },
-};
-
-std::map<char, std::string> key_commands_short_default {
-                                                                                               {'o', SCENE_ALLOFF},
-/*{'=', COMMAND_UNKNOWN},*/     /*{'<', COMMAND_UNKNOWN},*/  /*{'p', COMMAND_UNKNOWN},*/     /*{'>', COMMAND_UNKNOWN},*/
-/*{'c', COMMAND_UNKNOWN},  */                                                                /*{'i', COMMAND_UNKNOWN},*/
-                                              /*{'u', COMMAND_UNKNOWN},*/
-                  /*{'l', COMMAND_UNKNOWN},*/ /*{'k', COMMAND_UNKNOWN},*/ /*{'r', COMMAND_UNKNOWN},*/
-                                              /*{'d', COMMAND_UNKNOWN},*/
-/* {'b', COMMAND_UNKNOWN},*/                                                                 /*{'s', COMMAND_UNKNOWN},*/
-  {'+', YAMAHA_VOL_PLUS},                       {'m', YAMAHA_MUTE_TOGGLE},                   /*{'^', COMMAND_UNKNOWN},*/
-  {'-', YAMAHA_VOL_MINUS},                    /*{'e', COMMAND_UNKNOWN},*/                    /*{'v', COMMAND_UNKNOWN},*/
-  {'1', SCENE_TV},                {'2', SCENE_FIRETV},         {'3', SCENE_CHROMECAST},        {'4', YAMAHA_STANDARD},
-};
+  key_repeatModes_default = {
+                                                                                                             {KEY_OFF,   SHORT            },
+    {KEY_STOP,  SHORT            },    {KEY_REWI,  SHORTorLONG      },    {KEY_PLAY,  SHORT            },    {KEY_FORW,  SHORTorLONG      },
+    {KEY_CONF,  SHORT            },                                                                          {KEY_INFO,  SHORT            },
+                                                         {KEY_UP,    SHORT            },
+                      {KEY_LEFT,  SHORT            },    {KEY_OK,    SHORT            },    {KEY_RIGHT, SHORT            },
+                                                         {KEY_DOWN,  SHORT            },
+    {KEY_BACK,  SHORT            },                                                                          {KEY_SRC,   SHORT            },
+    {KEY_VOLUP, SHORT_REPEATED   },                      {KEY_MUTE,  SHORT            },                     {KEY_CHUP,  SHORT            },
+    {KEY_VOLDO, SHORT_REPEATED   },                      {KEY_REC,   SHORT            },                     {KEY_CHDOW, SHORT            },
+    {KEY_RED,   SHORT            },    {KEY_GREEN, SHORT            },    {KEY_YELLO, SHORT            },    {KEY_BLUE,  SHORT            },
+  };
+  
+  key_commands_short_default = {
+                                                                                                             {KEY_OFF,   SCENE_ALLOFF     },
+  /*{KEY_STOP,  COMMAND_UNKNOWN  },    {KEY_REWI,  COMMAND_UNKNOWN  },    {KEY_PLAY,  COMMAND_UNKNOWN  },    {KEY_FORW,  COMMAND_UNKNOWN  },*/
+  /*{KEY_CONF,  COMMAND_UNKNOWN  },                                                                          {KEY_INFO,  COMMAND_UNKNOWN  },*/
+                                                     /*  {KEY_UP,    COMMAND_UNKNOWN  },*/
+                   /* {KEY_LEFT,  COMMAND_UNKNOWN  },    {KEY_OK,    COMMAND_UNKNOWN  },    {KEY_RIGHT, COMMAND_UNKNOWN  },*/
+                                                     /*  {KEY_DOWN,  COMMAND_UNKNOWN  },*/
+  /*{KEY_BACK,  COMMAND_UNKNOWN  },                                                                          {KEY_SRC,   COMMAND_UNKNOWN  },*/
+    {KEY_VOLUP, YAMAHA_VOL_PLUS  },                      {KEY_MUTE,  YAMAHA_MUTE_TOGGLE},                  /*{KEY_CHUP,  COMMAND_UNKNOWN  },*/
+    {KEY_VOLDO, YAMAHA_VOL_MINUS },                   /* {KEY_REC,   COMMAND_UNKNOWN  },*/                 /*{KEY_CHDOW, COMMAND_UNKNOWN  },*/
+    {KEY_RED,   SCENE_TV         },    {KEY_GREEN, SCENE_FIRETV     },    {KEY_YELLO, SCENE_CHROMECAST },    {KEY_BLUE,  YAMAHA_STANDARD  },
+  };
 ```
 Remark: you can both use the command `COMMAND_UNKNOWN` or simply comment out the definition to have no definition for a key.
 
-For each scene, you can override the key definitions. Have a look in files `scene_allOff.cpp`, `scene_TV.cpp` etc. for an example.
+For each scene, you can override the key definitions. Have a look in files `scenes\scene_allOff.cpp`, `scenes\scene_TV.cpp` etc. for an example.
 In a scene file, you can override none of the keys, only some, or all. At runtime, a scene specific definition is used first. If not available, the default definition is taken. If no default definition is available, then no command is executed.
 
 ### Touchscreen
