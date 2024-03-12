@@ -141,6 +141,8 @@ OMOTE is using the [Light and Versatile Graphics Library](https://lvgl.io/). If 
 The library is very powerful, but also resource demanding, at least for an ESP32. Lack of memory has been an issue in the past.
 Most of the problems are solved, but you should read section [memory](https://github.com/CoretechR/OMOTE/wiki/How-to-understand-and-modify-the-software#memory).
 
+Important: If you are creating new guis, you may find it difficult and time consuming to write correct lvgl code and to test it on the ESP32. You can significantly speed up the development of guis with [use of the software simulator](https://github.com/CoretechR/OMOTE/wiki/03-Software-simulator-for-fast-creating-and-testing-of-LVGL-GUIs)
+
 # How to
 Normally, you only have to add your WiFi credentials, devices, guis and scenes. So only these files are of interest:
 ```
@@ -191,6 +193,8 @@ Copy file `secrets_override_example.h` to file `secrets_override.h`. This file w
 * rename function `register_gui_*()`
 * register gui in `main.cpp` with a call to `register_gui_*()`
 * if you want to deactivate a gui, simply comment out the corresponding line in `main.cpp`
+
+Important: If you are creating new guis, you may find it difficult and time consuming to write correct lvgl code and to test it on the ESP32. You can significantly speed up the development of guis with [use of the software simulator](https://github.com/CoretechR/OMOTE/wiki/03-Software-simulator-for-fast-creating-and-testing-of-LVGL-GUIs)
 
 ## register a scene
 * take an existing scene as template and copy the two files (.h and .cpp)
