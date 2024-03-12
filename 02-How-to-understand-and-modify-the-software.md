@@ -228,7 +228,6 @@ The software is divided into components which have only loose coupling, followin
 * devices register at startup at the commandHandler with the commands they can execute
 * can be called at runtime to execute a registered command
 * uses the hardware which is needed to execute the command (IR sender, MQTT, BLE)
-* can define own commands like `MY_SPECIAL_COMMAND` which is not binded to a single device. Can be used at runtime for whatever you like, e.g. for sending a sequence of commands
 ## sceneRegistry
 * scenes can register at setup to be available at runtime
 * each scene must have a unique name
