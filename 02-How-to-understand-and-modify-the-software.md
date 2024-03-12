@@ -169,6 +169,8 @@ src/
 ├── secrets_override.h
 └── secrets.h
 ```
+The devices have separate folders for TVs, AV receivers, media players, and so on. Try to put your devices into the correct folder. It is not necessary, but helps to keep the structure clean.
+
 ## add WiFi credentials
 Copy file `secrets_override_example.h` to file `secrets_override.h`. This file will never by under version control, so you can safely put your secrets in this file.
 
