@@ -3,7 +3,7 @@ If you adjust the software to your needs, most likely you will need several iter
 
 This is where the software simulator comes in place. You can compile and run the OMOTE code on your local Windows or Linux machine, showing the LVGL screens. Exactly the same code is used in the simulator as when you compile the firmware.
 
-The simulator runs in Visual Studio Code with PlatformIO. This is what you need anyway for compiling the firmware. No need for any other compiler or development environment. No Visual Studio is needed as often used in other LVGL simulators.
+The simulator runs in Visual Studio Code (not Visual Studio) with PlatformIO. This is what you need anyway for compiling the firmware. No need for any other compiler or development environment. No Visual Studio is needed as often used in other LVGL simulators.
 
 What is not working in the simulator is anything where the ESP32 hardware is needed:
 * the hardware keys of the OMOTE (maybe support for simulating the hardware keys will be added in a future version)
