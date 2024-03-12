@@ -174,4 +174,4 @@ In case of the simulator, the remaining Arduino related code in folder `src\` is
 
 All access to the hardware has to be done in file `src\applicationInternal\hardware\hardwarePresenter.cpp`. This file includes the file `hardware\hardwareLayer.h`. In this header file, the magic happens.
 
-Depending on if you are compiling the firmware for an ESP32, or if you want to use the simulator on Windows/WSL2/Linux, the correct hardware related files are included.<br>All files in folder `hardware\ESP32\` are for the ESP32 - including a lot of Arduino related code.<br>All files in folder `hardware\windows_linux\` are for Windows/WSL2/Linux - having no Arduino related code at all.
+Depending on if you are compiling the firmware for an ESP32, or if you want to use the simulator on Windows/WSL2/Linux, the correct hardware related header files are included.<br>All files in folder `hardware\ESP32\` are for the ESP32 - including a lot of Arduino related code.<br>All files in folder `hardware\windows_linux\` are for Windows/WSL2/Linux - having no Arduino related code at all.
