@@ -142,7 +142,33 @@ The library is very powerful, but also resource demanding, at least for an ESP32
 Most of the problems are solved, but you should read section [memory](https://github.com/CoretechR/OMOTE/wiki/How-to-understand-and-modify-the-software#memory).
 
 # How to
-
+Normally, you only have to add your WiFi credentials, devices, guis and scenes. So only these files are of interest:
+```
+src/
+├── devices/
+│   ├── AVreceiver/
+│   │   ├── device_denonAvr/
+│   │   └── device_yamahaAmp/
+│   ├── keyboard/
+│   │   ├── device_keyboard_ble/
+│   │   └── device_keyboard_mqtt/
+│   ├── mediaPlayer/
+│   │   └── device_appleTV/
+│   ├── misc/
+│   │   ├── device_smarthome/
+│   │   └── device_specialCommands.cpp/.h
+│   └── TV/
+│       └── device_samsungTV/
+├── guis/
+│   ├── gui_numpad.cpp/.h
+│   └── ...
+├── scenes/
+│   ├── scene__defaultKeys.cpp/.h
+│   ├── scene_TV.cpp/.h
+│   └── ...
+├── secrets_override.h
+└── secrets.h
+```
 ## add WiFi credentials
 Copy file `secrets_override_example.h` to file `secrets_override.h`. This file will never by under version control, so you can safely put your secrets in this file.
 
