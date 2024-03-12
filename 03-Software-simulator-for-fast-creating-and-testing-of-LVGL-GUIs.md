@@ -28,6 +28,8 @@ Linux/WSL2, single file change | 55 sec | 2 sec
 Flashing the ESP32 needs 30 sec (included in the numbers above).
 
 ## How does it look like
+This is how the running simulator looks like on Windows. In the background you can see the log messages.
+
 <img width="700" alt="Windows Simulator" src="https://github.com/CoretechR/OMOTE/assets/14290221/fcd9bf7f-c4af-49d9-9ee9-16ecb3553182">
 
 # How to set it up
@@ -95,7 +97,7 @@ WSL2 is not directly related to OMOTE or the LVGL simulator, nor is it needed. B
   * Visual Studio Code is running on Windows
   * a "Visual Studio Code Server" is automatically installed in WSL2 (or any other Linux machine you connect to with SSH)
   * files, compiler, debugger and all other tools are running in WSL2
-  * Visual Studio Code in Windows is only the frontend to it
+  * Visual Studio Code on Windows is only the frontend to it
 * Install some VSC extensions. A good start is:
   * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl
   * https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh
