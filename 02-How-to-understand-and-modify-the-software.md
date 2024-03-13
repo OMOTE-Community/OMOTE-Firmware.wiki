@@ -304,15 +304,3 @@ src/
 
 ## components involved for executing a scene switch
 <img width="965" alt="components involved for scene" src="https://github.com/CoretechR/OMOTE/assets/14290221/24d1350c-c34c-472f-bc1e-3b7a0c3b7e40">
-
-# Additional notes, in most cases not necessary to know
-Is anything needed in this section?
-to be done ...
-
-# ToDo list
-- [x] documentation on how to understand, to use and to modify the code. Is there anything special you want me to explain? I will write a page than can be published in the github wiki
-- [x] memory optimization of lvgl. This is indeed a major task, and e.g. for the sliding event I still need a solution. But it is important, because with wifi and ble enabled you will quickly get memory issues
-- [ ] simulator for creating pages in Windows and Linux
-- [ ] scene selector page as start page
-- [ ] available gui pages based on the currently active scene. Hide pages not needed in a scene
-- [ ] make gui actions context sensitive for the currently active scene
