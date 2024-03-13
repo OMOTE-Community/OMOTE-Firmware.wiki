@@ -104,13 +104,18 @@ hardware/
 ├── windows_linux/
 │   ├── include_hal_windows_linux.h
 │   └── ...
-└── hardwareLayer.h
-
-src/
-└── applicationInternal/
-    └── hardware/
-        ├── arduinoLayer.cpp/.h
-        └── hardwarePresenter.cpp/.h
+└── hardwareLayer.h ←───────────────┐
+                                    │
+src/                                │
+├── applicationInternal/            │
+│   └── hardware/                   │
+│       ├── hardwarePresenter.cpp ──┘
+│       ├── hardwarePresenter.h ←───┐
+│       └── arduinoLayer.cpp/.h ←───┤
+├── devices/ ───────────────────────┤
+├── guis/    ───────────────────────┤
+├── scenes/  ───────────────────────┤
+└── main.cpp ───────────────────────┘
 ```
 # How to setup WSL2
 This section is only for Windows users.
