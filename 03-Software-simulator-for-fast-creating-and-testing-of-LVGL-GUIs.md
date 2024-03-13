@@ -249,4 +249,4 @@ $ dmesg
 ```
 So what happended? Can't tell you. What was the solution?
 
-In **my case**, I have several WSL2 distros on my Windows machine: Ubuntu, Debian and two others. Ubuntu is what I'm using for developing with PlatformIO. But I have to first start distro Debian and then to do a `sudo usbip attach --remote=<your IP address> --busid=<BUSID>` in Ubuntu, otherwise it will not work. So a running, but not used Debian is needed for me to attach the USB device to Ubuntu ...
+In **my case**, I have several WSL2 distros on my Windows machine: Ubuntu, Debian and two others. Ubuntu is what I'm using for developing with PlatformIO. But I have to first start distro Debian and then to do a `sudo usbip attach --remote=<your IP address> --busid=<BUSID>` in Ubuntu, otherwise it will not work. So a running, but not used Debian is needed for me to attach the USB device to Ubuntu ... This weird behaviour started after installing Ubuntu as Hyper-V guest.
