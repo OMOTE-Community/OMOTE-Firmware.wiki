@@ -188,8 +188,60 @@ sudo usbip detach -p "00"
 or any other number provided when using `usbip port`
 
 ### Troubleshooting
+#### Write access to `/dev/ttyUSB0`
 If the device is available in WSL2 (`ls /dev/ttyUSB0`), but you don't have write access to it, you can change access rights with `sudo chmod a+rw /dev/ttyUSB0`. This needs to be repeated each time you connect the USB device.
 
 You can also try to use `udev rules` which automatically set access rights for certain devices being connected to a Linux machine.
 
 If I remember correctly, I installed [PlatformIO Core (CLI)](https://docs.platformio.org/en/stable/core/index.html) in WSL2 with the installer script (without the Visual Studio Code IDE, VSC will run on Windows) which automatically installed a bunch of `udev rules`. From that on, all known ESP32 devices were automatically available with write access without having to use `sudo chmod a+rw /dev/ttyUSB0` anymore.
+
+#### Driver not being loaded in WSL2
+Sometimes `/dev/ttyUSB0` doesn't show up in WSL2, no matter if you use Way 1 or Way 2.
+If you think you attached the device correctly, you can check it like this.
+
+1. check if USB device is available in WSL2
+```
+$ lsusb
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 002: ID 1a86:7523 QinHeng Electronics CH340 serial converter
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+```
+Here the device in the middle is the OMOTE. So at least it was correctly attached and is available in the correct WSL2 distro.
+
+2. check if driver has been loaded
+```
+$ dmesg
+...
+[  146.442476] vhci_hcd vhci_hcd.0: pdev(0) rhport(0) sockfd(3)
+[  146.443572] vhci_hcd vhci_hcd.0: devid(327682) speed(2) speed_str(full-speed)
+[  146.444630] vhci_hcd vhci_hcd.0: Device attached
+[  146.720435] vhci_hcd: vhci_device speed not set
+[  146.790433] usb 1-1: new full-speed USB device number 2 using vhci_hcd
+[  146.880438] vhci_hcd: vhci_device speed not set
+[  146.950438] usb 1-1: SetAddress Request (2) to port 0
+[  147.028412] usb 1-1: New USB device found, idVendor=1a86, idProduct=7523, bcdDevice=81.34
+[  147.029668] usb 1-1: New USB device strings: Mfr=0, Product=2, SerialNumber=0
+[  147.030695] usb 1-1: Product: USB Serial
+```
+Here something is missing. It should look like the following. Look at the last four lines.
+```
+$ dmesg
+...
+[  505.243758] vhci_hcd vhci_hcd.0: pdev(0) rhport(0) sockfd(3)
+[  505.244847] vhci_hcd vhci_hcd.0: devid(327682) speed(2) speed_str(full-speed)
+[  505.245940] vhci_hcd vhci_hcd.0: Device attached
+[  505.520433] vhci_hcd: vhci_device speed not set
+[  505.590430] usb 1-1: new full-speed USB device number 6 using vhci_hcd
+[  505.680430] vhci_hcd: vhci_device speed not set
+[  505.750445] usb 1-1: SetAddress Request (6) to port 0
+[  505.828903] usb 1-1: New USB device found, idVendor=1a86, idProduct=7523, bcdDevice=81.34
+[  505.830091] usb 1-1: New USB device strings: Mfr=0, Product=2, SerialNumber=0
+[  505.831198] usb 1-1: Product: USB Serial
+[  505.855612] usbcore: registered new interface driver ch341
+[  505.856506] usbserial: USB Serial support registered for ch341-uart
+[  505.857411] ch341 1-1:1.0: ch341-uart converter detected
+[  505.885824] usb 1-1: ch341-uart converter now attached to ttyUSB0
+```
+So what happended? Can't tell you. What was the solution?
+
+In **my case**, I have several WSL2 distros on my Windows machine: Ubuntu, Debian and two others. Ubuntu is what I'm using for developing with PlatformIO. But I have to first start distro Debian and then to do a `sudo usbip attach --remote=<your IP address> --busid=<BUSID>` in Ubuntu, otherwise it will not work. So a running, but not used Debian is needed for me to attach the USB device to Ubuntu ...
