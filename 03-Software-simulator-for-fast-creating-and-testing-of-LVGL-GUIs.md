@@ -13,7 +13,7 @@ What is not working in the simulator is anything where the ESP32 hardware is nee
 * sleep and wakeup
 * the last used scene and screen are not saved. After restart, you start with no scene and the first screen.
 
-Sending MQTT messages is on the to do list, but not yet fully working.
+Sending MQTT messages is supported in all environments (Linux, WSL2, Windows).
 
 ## How fast is it
 Using the simulator saves a lot of time. And using Linux/WSL2 over Windows also saves a lot of time (both for compiling the firmware and using the simulator). Later it will be briefly explained on how to setup WSL2.
