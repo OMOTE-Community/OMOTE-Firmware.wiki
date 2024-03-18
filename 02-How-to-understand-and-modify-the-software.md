@@ -214,7 +214,7 @@ An example on how to subscribe to MQTT topics and to propagate received values t
 
 Topics you want to subscribe to have to be added in `mqtt_hal_esp32.cpp` and `mqtt_hal_windows_linux.cpp`. Search for topic `OMOTE/test` to see an example.
 
-Received MQTT messages are currently simply displayed on the settings GUI.
+Received MQTT messages are currently simply displayed on the receiver GUI.
 Most likely you want to add special handling when a MQTT message arrived. For this, you can extend function `void receiveMQTTmessage_cb(...)` in file `src/applicationInternal/commandHandler.cpp`
 
 # Memory
