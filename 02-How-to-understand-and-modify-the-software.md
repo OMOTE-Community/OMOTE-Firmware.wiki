@@ -212,10 +212,13 @@ Important: If you are creating new guis, you may find it difficult and time cons
 ## subscribe to MQTT topics
 An example on how to subscribe to MQTT topics and to propagate received values to the gui is available.
 
-Topics you want to subscribe to have to be added in `mqtt_hal_esp32.cpp` and `mqtt_hal_windows_linux.cpp`. Search for topic `OMOTE/test` to see an example.
+Topics you want to subscribe to need to be added in `mqtt_hal_esp32.cpp` and `mqtt_hal_windows_linux.cpp`. Search for topic `OMOTE/test` to see an example.
 
-Received MQTT messages are currently simply displayed on the receiver GUI.
-Most likely you want to add special handling when a MQTT message arrived. For this, you can extend function `void receiveMQTTmessage_cb(...)` in file `src/applicationInternal/commandHandler.cpp`
+Received MQTT messages are currently simply displayed on the receiver GUI tab.
+
+Most likely you want to add special handling when a MQTT message has arrived. For this, you can extend function `void receiveMQTTmessage_cb(...)` in file `src/applicationInternal/commandHandler.cpp`
+
+You can send a MQTT message from OMOTE to your home automation software as soon as WiFi is available in OMOTE. As response, your home automation software could send the states of the smart home devices known to OMOTE. See function `void receiveWiFiConnected_cb()` in file `src/applicationInternal/commandHandler.cpp`
 
 # Memory
 The ESP32 has only limited memory. If you are using WiFi, BLE and lvgl at the same time, you quickly run into memory issues.
