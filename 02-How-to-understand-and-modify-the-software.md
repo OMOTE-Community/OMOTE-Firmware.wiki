@@ -209,6 +209,14 @@ Important: If you are creating new guis, you may find it difficult and time cons
 ## register special commands
 * you can define own commands like `MY_SPECIAL_COMMAND` which is not binded to a single device. Can be used at runtime for whatever you like, e.g. for sending a sequence of commands. Search in the code for `MY_SPECIAL_COMMAND` to see an example on how to do it.
 
+## subscribe to MQTT topics
+An example on how to subscribe to MQTT topics and to propagate received values to the gui is available.
+
+Topics you want to subscribe to have to be added in `mqtt_hal_esp32.cpp` and `mqtt_hal_windows_linux.cpp`. Search for topic `OMOTE/test` to see an example.
+
+Received MQTT messages are currently simply displayed on the settings GUI.
+Most likely you want to add special handling when a MQTT message arrived. For this, you can extend function `void receiveMQTTmessage_cb(...)` in file `src/applicationInternal/commandHandler.cpp`
+
 # Memory
 The ESP32 has only limited memory. If you are using WiFi, BLE and lvgl at the same time, you quickly run into memory issues.
 
