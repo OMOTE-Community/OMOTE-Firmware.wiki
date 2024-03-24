@@ -145,15 +145,15 @@ Most of the problems are solved, but you should read section [memory](https://gi
 Important: If you are creating new guis, you may find it difficult and time consuming to write correct lvgl code and to test it on the ESP32. You can significantly speed up the development of guis with [use of the software simulator](https://github.com/CoretechR/OMOTE/wiki/03-Software-simulator-for-fast-creating-and-testing-of-LVGL-GUIs)
 
 #### scene specific guis
-There is a so called "main_gui_list" which consists by default of all guis you have registered. You can swipe horizontally between the guis. By default, the first gui in the "main_gui_list" is the "scene selector".
+There is a so called "main_gui_list" which consists by default of all guis you have registered. You can swipe horizontally between the guis. By default, the first gui in the "main_gui_list" is the "scene selection gui".
 
 Additionally, you can define scene specific gui_lists which are used whenever a scene is active.
 When a scene is active, you can switch between the scene specific gui list and the "main_gui_list", e.g. for starting a different scene or changing some settings of the OMOTE.
 
-You can have the same gui in one or more of these lists. E.g. the numpad can be used to send numbers to different devices, based on the scene.
+You can have the same gui in one or more of these lists. E.g. the numpad can be used to send numbers to different devices, based on the scene (see "Scene TV" and "Scene Fire TV").
 
-Switching from the "main_gui_list" go the scene specific list is done simply by selecting a scene.
-Remark: if you select a scene on the "main_gui_list", the start sequenece of the scene is only sent if the scene was not yet active. If you want to force the start sequence of the scene to be resent, you need to long press the scene on the gui or use the corresponding hardware key.
+Switching from the "main_gui_list" go the scene specific list is done simply by selecting a scene on the "scene selection gui".<br>
+Remark: if you select a scene on the "scene selection gui", the start sequence of the scene is only sent if the scene was not yet active. If you want to force the start sequence of the scene to be resent, you need to long press the scene on the gui or use the corresponding hardware key.
 
 Switching from the scene specific list back to the "main_gui_list" can be done in three ways:
 * do a "swipe down" from top of the screen
@@ -162,7 +162,7 @@ Switching from the scene specific list back to the "main_gui_list" can be done i
 
 This is how the gui lists of the predefined example look like:
 
-<img width="700" alt="default gui lists" src="https://github.com/CoretechR/OMOTE/assets/14290221/feb6ec12-448e-4fef-9c6f-5106e1fe84d0">
+<img width="700" alt="default gui lists" src="https://github.com/CoretechR/OMOTE/assets/14290221/7fa16834-51e9-46a5-b3e7-e356622b92fa">
 
 # How to
 Normally, you only have to add your WiFi credentials, devices, guis and scenes. So only these files are of interest:
@@ -229,7 +229,7 @@ Important: If you are creating new guis, you may find it difficult and time cons
 * define a scene specific gui list, if you want to have one. See "scene_TV" for a scene where such a list is defined, and "scene_chromecast" where no such list is defined
 * register scene in `main.cpp` with a call to `register_scene_*()`
 * if you want to deactivate a scene, simply comment out the corresponding line in `main.cpp`
-* if you want only specific scenes to be available on the scene selection gui, then adjust the following line in `main.cpp`:<br>`set_scenes_on_sceneSelectionGUI({scene_name_TV, scene_name_fireTV, scene_name_chromecast, scene_name_appleTV});`
+* if you want only specific scenes to be available on the "scene selection gui", then adjust the following line in `main.cpp`:<br>`set_scenes_on_sceneSelectionGUI({scene_name_TV, scene_name_fireTV, scene_name_chromecast, scene_name_appleTV});`
 
 
 ## register special commands
