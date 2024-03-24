@@ -144,7 +144,7 @@ Most of the problems are solved, but you should read section [memory](https://gi
 
 Important: If you are creating new guis, you may find it difficult and time consuming to write correct lvgl code and to test it on the ESP32. You can significantly speed up the development of guis with [use of the software simulator](https://github.com/CoretechR/OMOTE/wiki/03-Software-simulator-for-fast-creating-and-testing-of-LVGL-GUIs)
 
-#### scene specific guis
+#### Scene specific guis
 There is a so called "main_gui_list" which consists by default of all guis you have registered. You can swipe horizontally between the guis. By default, the first gui in the "main_gui_list" is the "scene selection gui".
 
 Additionally, you can define scene specific gui_lists which are used whenever a scene is active.
