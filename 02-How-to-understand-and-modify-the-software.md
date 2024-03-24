@@ -65,6 +65,7 @@ scene| what is it used for
 TV | turn on TV and AV receiver, set correct input of TV and receiver
 Fire TV | turn on TV and AV receiver, set correct input of TV and receiver, hit HOME on BLE keyboard to bring Fire TV to the start page
 Chromecast | turn on TV and AV receiver, set correct input of TV and receiver
+Apple TV | turn on TV and AV receiver, set correct input of TV and receiver
 Off | turn off all devices
 
 By default, the first three scenes are assigned to the first three hardware keys at the bottom of the OMOTE. The scene 'off' is selected with the power button in the upper right corner of the OMOTE.
@@ -111,16 +112,16 @@ A default definition for the hardware keys is provdided in `scenes/scene__defaul
   };
   
   key_commands_short_default = {
-                                                                                                             {KEY_OFF,   SCENE_ALLOFF     },
+                                                                                                             {KEY_OFF,   SCENE_ALLOFF_FORCE},
   /*{KEY_STOP,  COMMAND_UNKNOWN  },    {KEY_REWI,  COMMAND_UNKNOWN  },    {KEY_PLAY,  COMMAND_UNKNOWN  },    {KEY_FORW,  COMMAND_UNKNOWN  },*/
   /*{KEY_CONF,  COMMAND_UNKNOWN  },                                                                          {KEY_INFO,  COMMAND_UNKNOWN  },*/
                                                      /*  {KEY_UP,    COMMAND_UNKNOWN  },*/
                    /* {KEY_LEFT,  COMMAND_UNKNOWN  },    {KEY_OK,    COMMAND_UNKNOWN  },    {KEY_RIGHT, COMMAND_UNKNOWN  },*/
                                                      /*  {KEY_DOWN,  COMMAND_UNKNOWN  },*/
-  /*{KEY_BACK,  COMMAND_UNKNOWN  },                                                                          {KEY_SRC,   COMMAND_UNKNOWN  },*/
+    {KEY_BACK,  SCENE_SELECTION  },                                                                        /*{KEY_SRC,   COMMAND_UNKNOWN  },*/
     {KEY_VOLUP, YAMAHA_VOL_PLUS  },                      {KEY_MUTE,  YAMAHA_MUTE_TOGGLE},                  /*{KEY_CHUP,  COMMAND_UNKNOWN  },*/
     {KEY_VOLDO, YAMAHA_VOL_MINUS },                   /* {KEY_REC,   COMMAND_UNKNOWN  },*/                 /*{KEY_CHDOW, COMMAND_UNKNOWN  },*/
-    {KEY_RED,   SCENE_TV         },    {KEY_GREEN, SCENE_FIRETV     },    {KEY_YELLO, SCENE_CHROMECAST },    {KEY_BLUE,  YAMAHA_STANDARD  },
+    {KEY_RED,   SCENE_TV_FORCE   },    {KEY_GREEN, SCENE_FIRETV_FORCE},  {KEY_YELLO, SCENE_CHROMECAST_FORCE},{KEY_BLUE,  SCENE_APPLETV_FORCE},
   };
 ```
 Remark: you can both use the command `COMMAND_UNKNOWN` or simply comment out the definition to have no definition for a key.
@@ -134,8 +135,7 @@ The touchscreen is organized in so called tabs. You can swipe left or right to g
 
 If you want a specific action to happen, simply call the `commandHandler` like `executeCommand(SAMSUNG_POWER_OFF);` in the callback function of a GUI element (button, slider etc.). See one of the examples on how to do it, e.g. `devices/misc/device_smarthome/gui_smarthome.cpp.`
 
-Currently, we don't provide standard bindings and scene specific bindings for gui actions as we do for the hardware keys. This is something for the near future.
-But of course, you can trigger scene specific commands based on the currently active scene. You know at runtime which scene currently is active, so that you can do context specific actions. But it has to be done in code by yourself. See how it is done in `guis/gui_numpad.cpp.`
+You can trigger scene specific commands based on the currently active scene from the gui. You know at runtime which scene currently is active, so that you can do context specific actions. But it has to be done in code by yourself. See how it is done in `guis/gui_numpad.cpp.`
 
 OMOTE is using the [Light and Versatile Graphics Library](https://lvgl.io/). If you want to learn more about how to use lvgl, [this is a good starting point](https://docs.lvgl.io/8.3/overview/index.html).
 
