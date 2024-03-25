@@ -157,7 +157,8 @@ Remark: if you select a scene on the "scene selection gui", the start sequence o
 
 Switching from the scene specific list back to the "main_gui_list" can be done in three ways:
 * do a "swipe down" from top of the screen
-* click on the header bar, e.g. on the scene name
+* click on the scene name in the header bar at top of the screen
+* click on the gui name in the page indicator at bottom of the screen
 * hit the "back" button on the hardware keyboard
 
 This is how the gui lists of the predefined example look like:
