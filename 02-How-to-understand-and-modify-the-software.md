@@ -9,11 +9,23 @@ device | what is it used for | communication | remark
 ------------ | ------------- | ------------- | -------------
 device_samsungTV | TV showing the picture | IR (SAMSUNG) | full set of IR commands for Samsung UE32EH5300
 device_yamahaAmp | AV receiver | IR (NEC) | full set of IR commands for Yamaha RX-V359
-device_denonAvr  | AV receiver | IR (DENON) | full set of IR commands for Denon AVR-S660H
 device_appleTV   | Apple TV media player  | IR (SONY) | only a small set of IR commands
 device_smarthome | control your smart home with MQTT | MQTT | example on how to switch and set brightness of a bulb 
 device_keyboard_ble | BLE keyboard that can be connected to a media player | BLE | can be used to connect to e.g. a Fire TV or anything else that can be controlled with an BLE keyboard
 device_keyboard_mqtt | a special "keyboard" that can send MQTT messages | MQTT | Can be used together with [another ESP32 emulating a hardware keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard) that can be connected to a media player with an USB port. Use this if you can't or don't want to connect your media player with BLE to the OMOTE (BLE needs lot of resources on the OMOTE)
+
+The devices above are used for the demo application. Commands of all these devices are either used by the gui or by hardware keys.
+
+In folder `/src/devices_pool` there are more devices. If you want to use them, please read below in section "How To".
+
+Devices included in folder `/src/devices_pool` are (list is probably not complete):
+
+category | device
+------------ | -------------
+TV  | LG 42LA6208-ZA
+AV receiver | Denon AVR-S660H <br> LG SOUNDBAR Remote AKB73575421
+media player | LG BLURAY Remote AKB73896401 <br> SAMSUNG BLURAY AKB73896401 <br> NVIDIA SHIELD TV
+
 
 ## What is the minimum you have to do?
 If you simply want to use this setup and to see how it looks like, then
@@ -41,6 +53,10 @@ Each device definition is placed in a separate folder. The definition of a devic
 * the *.cpp file needs to provide a function that is called in `main.cpp` to register this device to be available at runtime.
 
 A lot of devices can be available in your source code, but they are only active at runtime if e.g. `register_device_samsung();` is called in function `setup()` in `main.cpp`.
+
+All devices in folder `/src/devices_pool` won't get compiled by default. You first have to move them to folder `/src/devices` if you want to use them.
+
+Take care: every device you register needs memory. Memory is limited, so don't register all available devices.
 
 ## Commands
 As explained in section "devices", all devices can be registered with the commands they can receive.
@@ -174,7 +190,6 @@ Normally, you only have to add your WiFi credentials, devices, guis and scenes. 
 src/
 ├── devices/
 │   ├── AVreceiver/
-│   │   ├── device_denonAvr/
 │   │   └── device_yamahaAmp/
 │   ├── keyboard/
 │   │   ├── device_keyboard_ble/
@@ -186,6 +201,23 @@ src/
 │   │   └── device_specialCommands.cpp/.h
 │   └── TV/
 │       └── device_samsungTV/
+├── devices_pool/
+│   ├── AVreceiver/
+│   │   ├── device_denonAvr/
+│   │   └── ...
+│   ├── keyboard/
+│   │   ├── device_keyboard_ble/
+│   │   └── device_keyboard_mqtt/
+│   ├── mediaPlayer/
+│   │   ├── device_lgbluray/
+│   │   └── ...
+│   ├── misc/
+│   │   ├── device_smarthome/
+│   │   ├── ...
+│   │   └── device_specialCommands.cpp/.h
+│   └── TV/
+│       ├── device_lgTV/
+│       └── ...
 ├── guis/
 │   ├── gui_numpad.cpp/.h
 │   └── ...
@@ -201,6 +233,15 @@ The devices have separate folders for TVs, AV receivers, media players, and so o
 ## add WiFi credentials
 Copy file `secrets_override_example.h` to file `secrets_override.h`. This file will never by under version control, so you can safely put your secrets in this file.
 
+## use one of the devices from the devices_pool
+The folder `/src/devices_pool` is intended for a pool of devices already contributed by the community of OMOTE.
+Files in this folder won't get compiled by default.
+
+If you want to use one of these devices, then
+- copy the corresponding device folder from `/src/devices_pool/...` to `/src/devices/...`
+- add the corresponding call to `register_device_*()` into `/src/main.cpp` (and include the device header file in `/src/main.cpp` as well)
+- start using the commands defined by the device, e.g. by putting them in the hardware key map of `scene__default.cpp` or of a specific scene
+
 ## register new device
 * create new folder, similar to `devices/TV/device_samsungTV/`
 * take an existing device as template and copy e.g. the two files from `device_samsungTV/` to your new folder and rename files
@@ -208,12 +249,14 @@ Copy file `secrets_override_example.h` to file `secrets_override.h`. This file w
 * list all the available commands in the header file
 * register the commands in the cpp file
 * register device in `main.cpp` with a call to `register_device_*()`
-* if you need a different kind if IR code to be sent which is currently not supported, add it to `enum IRprotocols` in file `src/applicationInternal/hardware/hardwarePresenter.h` and also add it in `hardware/ESP32/infrared_sender_hal_esp32.cpp` or ask for support
+* if you need a different kind if IR code to be sent which is currently not supported, add it to `enum IRprotocols` in file `/src/applicationInternal/hardware/hardwarePresenter.h` and also add it in `/hardware/ESP32/infrared_sender_hal_esp32.cpp` or ask for support
+
+Remark: to save memory, remove the devices not needed by you, at least by commenting the call to `register_device_*()`
 
 ## register new gui
 * take an existing gui as template and copy the two files (.h and .cpp)
 * if the new gui is specific for a single device, then place the files in the same folder as the device
-* if the new gui is for more than one device or not related at all to a device, place it in folder `src/guis/`
+* if the new gui is for more than one device or not related at all to a device, place it in folder `/src/guis/`
 * each gui must have a unique name which is defined in the .h file
 * rename function `register_gui_*()`
 * register gui in `main.cpp` with a call to `register_gui_*()`
@@ -246,9 +289,9 @@ Topics you want to subscribe to need to be added in `mqtt_hal_esp32.cpp` and `mq
 
 Received MQTT messages are currently simply displayed on the receiver GUI tab.
 
-Most likely you want to add special handling when a MQTT message has arrived. For this, you can extend function `void receiveMQTTmessage_cb(...)` in file `src/applicationInternal/commandHandler.cpp`
+Most likely you want to add special handling when a MQTT message has arrived. For this, you can extend function `void receiveMQTTmessage_cb(...)` in file `/src/applicationInternal/commandHandler.cpp`
 
-You can send a MQTT message from OMOTE to your home automation software as soon as WiFi is available in OMOTE. As response, your home automation software could send the states of the smart home devices known to OMOTE. See function `void receiveWiFiConnected_cb()` in file `src/applicationInternal/commandHandler.cpp`
+You can send a MQTT message from OMOTE to your home automation software as soon as WiFi is available in OMOTE. As response, your home automation software could send the states of the smart home devices known to OMOTE. See function `void receiveWiFiConnected_cb()` in file `/src/applicationInternal/commandHandler.cpp`
 
 # Memory
 The ESP32 has only limited memory. If you are using WiFi, BLE and lvgl at the same time, you quickly run into memory issues.
