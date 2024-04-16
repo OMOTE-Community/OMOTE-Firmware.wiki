@@ -113,6 +113,7 @@ src/                                │
 │       ├── hardwarePresenter.h ←───┐
 │       └── arduinoLayer.cpp/.h ←───┤
 ├── devices/ ───────────────────────┤
+├── devices_pool/                   │
 ├── guis/    ───────────────────────┤
 ├── scenes/  ───────────────────────┤
 └── main.cpp ───────────────────────┘
