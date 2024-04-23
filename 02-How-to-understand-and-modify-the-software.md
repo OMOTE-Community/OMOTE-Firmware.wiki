@@ -272,6 +272,11 @@ Remark: to save memory, remove the devices not needed by you, at least by commen
 * if you want to deactivate a gui, simply comment out the corresponding line in `main.cpp`
 * if you want only specific guis to be available in the "main_gui_list", then adjust the following line in `main.cpp`:<br>`main_gui_list = {tabName_sceneSelection, tabName_smarthome, tabName_settings, tabName_irReceiver};`
 
+You can define a command to directly activate a GUI. See file `gui_smarthome.cpp` and command `GUI_SMARTHOME_ACTIVATE` on how it is done.
+As an example, the command `GUI_SMARTHOME_ACTIVATE` is used in the default key map for the hardware key "stop".
+
+Remark: the combination of a specific command to activate a GUI and using the command `SCENE_BACK_TO_PREVIOUS_GUI_LIST` (by default mapped to hardware key "record") is very powerful to quickly jump to a specific GUI (for a device, the smart home, ...) and jump back to where you have been before.
+
 Important: If you are creating new guis, you may find it difficult and time consuming to write correct lvgl code and to test it on the ESP32. You can significantly speed up the development of guis with [use of the software simulator](https://github.com/CoretechR/OMOTE/wiki/03-Software-simulator-for-fast-creating-and-testing-of-LVGL-GUIs)
 
 ## register a scene
