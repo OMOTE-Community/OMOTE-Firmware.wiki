@@ -182,7 +182,9 @@ Switching from the scene specific list back to the scene selection gui in "main_
 * hit the "back" button on the hardware keyboard
 * programmatically with `executeCommand(SCENE_SELECTION);`
 
-You can also directly jump from the scene specific list to the "main_gui_list" and back. The last active GUI from each list is automatically activated again. This can be achieved by pressing the hardware key "record", or programmatically by executeCommand(SCENE_BACK_TO_PREVIOUS_GUI_LIST);
+You can also directly jump from the scene specific list to the "main_gui_list" and back. The last active GUI from each list is automatically activated again. This can be achieved by
+* pressing the hardware key "record"
+* programmatically by `executeCommand(SCENE_BACK_TO_PREVIOUS_GUI_LIST);`
 
 This is how the gui lists of the predefined example look like:
 
