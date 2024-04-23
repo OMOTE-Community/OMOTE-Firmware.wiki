@@ -175,11 +175,14 @@ You can have the same gui in one or more of these lists. E.g. the numpad can be 
 Switching from the "main_gui_list" go the scene specific list is done simply by selecting a scene on the "scene selection gui".<br>
 Remark: if you select a scene on the "scene selection gui", the start sequence of the scene is only sent if the scene was not yet active. If you want to force the start sequence of the scene to be resent, you need to long press the scene on the gui or use the corresponding hardware key.
 
-Switching from the scene specific list back to the "main_gui_list" can be done in three ways:
+Switching from the scene specific list back to the scene selection gui in "main_gui_list" can be done in several ways:
 * do a "swipe down" from top of the screen
 * click on the scene name in the header bar at top of the screen
 * click on the gui name in the page indicator at bottom of the screen
 * hit the "back" button on the hardware keyboard
+* programmatically with `executeCommand(SCENE_SELECTION);`
+
+You can also directly jump from the scene specific list to the "main_gui_list" and back. The last active GUI from each list is automatically activated again. This can be achieved by pressing the hardware key "record", or programmatically by executeCommand(SCENE_BACK_TO_PREVIOUS_GUI_LIST);
 
 This is how the gui lists of the predefined example look like:
 
