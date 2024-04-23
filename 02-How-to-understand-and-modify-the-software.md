@@ -188,7 +188,7 @@ You can also directly jump from the scene specific list to the "main_gui_list" a
 
 This is how the gui lists of the predefined example look like:
 
-<img width="700" alt="default gui lists" src="https://github.com/CoretechR/OMOTE/assets/14290221/7fa16834-51e9-46a5-b3e7-e356622b92fa">
+<img width="700" alt="default gui lists 2" src="https://github.com/CoretechR/OMOTE/assets/14290221/191c9609-c80f-48a6-8362-debcc78176bf">
 
 If you want to have only one single list of guis (the "main_gui_list"), available in all of the scenes, and no scene specific gui lists, then set `-D USE_SCENE_SPECIFIC_GUI_LIST=0` in `platformio.ini`.<br>
 If you also don't want to have the "scene selection gui", comment line `register_gui_sceneSelection();` in file `main.cpp`
