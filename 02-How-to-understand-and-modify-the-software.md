@@ -143,7 +143,11 @@ A default definition for the hardware keys is provdided in `scenes/scene__defaul
 Remark: you can both use the command `COMMAND_UNKNOWN` or simply comment out the definition to have no definition for a key.
 
 For each scene, you can override the key definitions. Have a look in files `scenes/scene_allOff.cpp`, `scenes/scene_TV.cpp` etc. for an example.
-In a scene file, you can override none of the keys, only some, or all. At runtime, a scene specific definition is used first. If not available, the default definition is taken. If no default definition is available, then no command is executed.
+In a scene file, you can override none of the keys, only some, or all.
+
+The same is possible for GUIs. They can also override key definitions as long as the GUI is shown. Have a look in file `gui_smarthome.cpp` how it is done.
+
+At runtime, a GUI specific definition is used first. If not available, the scene specific definition is used. If not available, the default definition is taken. If no default definition is available, then no command is executed.
 
 ### Touchscreen
 The touchscreen can also be used to get status information about devices or to send commands.
