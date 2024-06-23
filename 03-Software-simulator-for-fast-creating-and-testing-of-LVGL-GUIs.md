@@ -197,7 +197,7 @@ or any other number provided when using `usbip port`
 #### Write access to `/dev/ttyUSB0`
 If the device is available in WSL2 (`ls /dev/ttyUSB0`), but you don't have write access to it, you can change access rights with `sudo chmod a+rw /dev/ttyUSB0`. This needs to be repeated each time you connect the USB device.
 
-You can also try to use `udev rules` which automatically set access rights for certain devices being connected to a Linux machine.
+You can also try to use `udev rules` which automatically set access rights for certain devices being connected to a Linux machine. See [here](https://docs.platformio.org/en/latest/core/installation/udev-rules.html) on how to do it manually.
 
 If I remember correctly, I installed [PlatformIO Core (CLI)](https://docs.platformio.org/en/stable/core/index.html) in WSL2 with the installer script (without the Visual Studio Code IDE, VSC will run on Windows) which automatically installed a bunch of `udev rules`. From that on, all known ESP32 devices were automatically available with write access without having to use `sudo chmod a+rw /dev/ttyUSB0` anymore.
 
