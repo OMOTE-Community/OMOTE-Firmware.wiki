@@ -29,6 +29,7 @@ media player | LG BLURAY Remote AKB73896401 <br> SAMSUNG BLURAY AKB73896401 <br>
 
 ## What is the minimum you have to do?
 If you simply want to use this setup and to see how it looks like, then
+* set the correct hardware revision of the PCB you are using. This is done by setting `-D OMOTE_HARDWARE_REV=x` in `platformio.ini`. The hardware revision is printed on your PCB. Hardware rev 4 was published in May 2024.
 * copy file `secrets_override_example.h` to `secrets_override.h`
 * put in this file your WiFi credentials and the address of your MQTT broker
 * if you want to use WiFi, check if `-D ENABLE_WIFI_AND_MQTT=1` is set in `platformio.ini`
