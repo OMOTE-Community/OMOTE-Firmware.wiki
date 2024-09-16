@@ -25,6 +25,7 @@ category | device
 TV  | LG 42LA6208-ZA
 AV receiver | Denon AVR-S660H <br> LG SOUNDBAR Remote AKB73575421
 media player | LG BLURAY Remote AKB73896401 <br> SAMSUNG BLURAY AKB73896401 <br> NVIDIA SHIELD TV
+misc | Air Conditioner DeLonghi PAC N81
 
 
 ## What is the minimum you have to do?
