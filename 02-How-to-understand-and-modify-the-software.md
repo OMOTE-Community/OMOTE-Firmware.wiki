@@ -48,7 +48,7 @@ In OMOTE, devices are described with their capabilities they can provide. A devi
 * media players like DVD player, Apple TV, etc.
 * smart home devices that can be controlled with MQTT messages
 * the BLE keyboard is a special device that can be used to control any device which is paired to the OMOTE, e.g. a Fire TV. Such devices don't need to be defined in OMOTE, they simply have to be paired to the BLE keyboard.<br>
-Remark: currently it is only possible to pair one single device via BLE to the OMOTE. Multiple connections, e.g. to a Fire TV and a Apple TV, are not supported. As a workaround, you could pair one device to the BLE keyboard and connect the other [to a MQTT keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard). You can have as many MQTT keyboards as you want.
+Remark: if you want to connect more than one device via BLE, currently you have to use the feature branch "multiple-BLE-devices" (currently not yet being published, please have a little more patience). Please see section [Pairing BLE devices](https://github.com/CoretechR/OMOTE/wiki/02-How-to-understand-and-modify-the-software#pairing-ble-devices). Or you can use the [MQTT keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard). You can have as many MQTT keyboards as you want.
 
 Each device definition is placed in a separate folder. The definition of a device is simply a list of commands a device can receive.
 * the *.h file lists all available commands (e.g. Volume up, Power toggle etc.)
@@ -308,6 +308,98 @@ Received MQTT messages are currently simply displayed on the receiver GUI tab.
 Most likely you want to add special handling when a MQTT message has arrived. For this, you can extend function `void receiveMQTTmessage_cb(...)` in file `/src/applicationInternal/commandHandler.cpp`
 
 You can send a MQTT message from OMOTE to your home automation software as soon as WiFi is available in OMOTE. As response, your home automation software could send the states of the smart home devices known to OMOTE. See function `void receiveWiFiConnected_cb()` in file `/src/applicationInternal/commandHandler.cpp`
+
+## Pairing BLE devices
+### master branch: support for only one single BLE device
+On master branch, currently only one single BLE device (e.g. a media player) is supported. You can pair for example your OMOTE with a Fire TV.
+You simply have to set `-D ENABLE_BLUETOOTH=1` and `-D ENABLE_KEYBOARD_BLE=1` in `platformio.ini`.
+
+Doing so, OMOTE automatically goes into advertising mode on startup. You can pair your BLE device, or if it is already paired, it should automatically connect.
+
+### feature branch "multiple-BLE-devices": support for multiple BLE devices
+In branch [multiple-BLE-devices](https://github.com/CoretechR/OMOTE/tree/multiple-BLE-devices) there is support for more than one BLE device, e.g. if you have both a Fire TV and a NVIDIA Shield TV (currently not yet being published, please have a little more patience).
+
+**Take care: If you switch between master branch and the feature branch, you always have to delete all bonds before flashing the new firmware. Otherwise, it will simply not work (when switching from master to the feature branch) or the OMOTE will even crash on startup (when switching from the feature branch to master). This is a limitation of the NimBLE library and hopfully will be fixed. The feature branch uses a newer, unstable version of the NimBLE library, because only in this version direct advertising works (see below why this is needed).**
+
+Since the underlying library [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino) supports only one connection at the same time, we have to switch the connection at runtime.
+
+For this to work, you have to
+* pair all your devices one by one
+* define which command should be sent to which device
+
+#### Pairing vs. Bonding
+Pairing means devices (e.g. OMOTE and a media player like Fire TV) exchange the information necessary to establish an encrypted connection.
+
+Bonding means that the information from the pairing process is stored on the devices, so that the pairing process does not have to be repeated every time the devices reconnect to each other.
+
+OMOTE uses a so called "BLE keyboard" which connects to a media player and behaves like a regular BLE keyboard.
+
+The devices involved in the BLE keyboard connection do not simply use pairing, they also use bonding. The bonded devices are saved on the OMOTE, and you can see which devices are bonded to the OMOTE.
+
+#### Advertising vs. Direct Advertising
+Advertising means that the OMOTE advertises its presence. Every peer (e.g. a media player) who wants to connect can do so. OMOTE does not ask for a PIN to connect. The fastest peer will get the connection.
+
+Direct advertising means that OMOTE sends the advertising message only to a certain already bonded device. Doing so, not the fastest peer responding to the advertising message wins. Only the peer the advertising is directed to can establish the connection.
+
+#### What do you have to do
+For the bonding process you can use the following GUI:
+
+![BLE_pairing_small](https://github.com/user-attachments/assets/1b59a3ee-6754-4b20-bbcc-83e69294ae9f)
+
+You have to do the following steps:
+
+##### Bond all your devices
+* switch all your media devices (which are using BLE) off
+* turn exactly one device on
+* check with "print connected" and "print bonds" that no peer is connected to OMOTE and no bonds are stored. Use "disconnect" or "delete bonds" if needed.
+* click on "start advertising"
+* start the pairing process on your media device
+* you should see the connection being established in OMOTE
+* check with "print bonds" that a new bond has been added. Write down this address.
+* use "disconnect" to disconnect the just bonded media player
+* switch that media player off, turn on the next media player you want to bond
+* repeat the procedure until all needed media players have been bonded
+
+For testing purposes, you also have `stop advertising` as a button on the GUI.
+And you have a dropdown to start a directed advertisement to an already bonded peer.
+
+Remark: the number of devices that can be bonded to OMOTE is limited. The default is three devices.
+If you need more, please change `platformio.ini` accordingly.
+```
+;-- for BLE Keyboard. Set the maximum number of bonded BLE peers ----------
+-D CONFIG_BT_NIMBLE_MAX_BONDS=3
+; has to be 4x CONFIG_BT_NIMBLE_MAX_BONDS
+-D CONFIG_BT_NIMBLE_MAX_CCCDS=12
+```
+
+##### Adjust the code and define which command is sent to which device
+Normally, BLE keyboard commands are defined without a specific address this command has to be sent to. For example, see this command
+```
+  register_command_withID( KEYBOARD_BLE_HOME                , makeCommandData(BLE_KEYBOARD, {}));
+```
+If such a command is being used at runtime, either
+* the already connected device is being used
+* or in case no device is yet connected, a (non directed) advertisement is being started
+
+If you want a BLE keyboard command to be sent to a specific device, you can define it as following
+```
+  register_command_withID( KEYBOARD_BLE_RIGHT_FIRETV        , makeCommandData(BLE_KEYBOARD, {"11:22:33:44:55:66"}));
+```
+Search in the code for all appearances of `KEYBOARD_BLE_RIGHT_FIRETV` to see exactly what has to be done.
+
+Remember to adjust the key map of the device where you want to use this address specific command.
+
+##### Switching the device at runtime
+This is automatically done in file `hardware/ESP32/lib/ESP32-BLE-Keyboard/BleKeyboard.cpp` in `BleKeyboard::forceConnectionToAddress(std::string peerAddress)` and `BleKeyboard::advertiseAndWaitForConnection(std::string peerAddress)`, respectively. Here you have two parameters:
+```
+  int connectionTimeout   = 10000; // wait until connection is established
+  int waitAfterConnection = 2000;  // wait after connection was established, before key is actually being sent
+```
+The first is how long OMOTE waits for the connection to be established, if it has to be changed. After that timeout, it will no longer be tried to send the key.
+
+The second is the time OMOTE waits after the connection has been established, before the key is actually being sent. Some devices don't like to receive a command too fast after the connection has been established. Adjust this timeout to your needs.
+
+These timeouts are only relevant if you have to change the connection between devices. They are not relevant if OMOTE is already connected to the correct device.
 
 # Memory
 The ESP32 has only limited memory. If you are using WiFi, BLE and lvgl at the same time, you quickly run into memory issues.
