@@ -390,7 +390,7 @@ If you need more, please change `platformio.ini` accordingly.
 ##### Adjust the code and define which command is sent to which device
 Normally, BLE keyboard commands are defined without a specific address this command has to be sent to. For example, see this command
 ```
-  register_command_withID( KEYBOARD_BLE_HOME                , makeCommandData(BLE_KEYBOARD, {}));
+  register_command(&KEYBOARD_BLE_RIGHT               , makeCommandData(BLE_KEYBOARD, {}));
 ```
 If such a command is being used at runtime, either
 * the already connected device is being used
@@ -398,7 +398,7 @@ If such a command is being used at runtime, either
 
 If you want a BLE keyboard command to be sent to a specific device, you can define it as following
 ```
-  register_command_withID( KEYBOARD_BLE_RIGHT_FIRETV        , makeCommandData(BLE_KEYBOARD, {"11:22:33:44:55:66"}));
+  register_command(&KEYBOARD_BLE_RIGHT_FIRETV        , makeCommandData(BLE_KEYBOARD, {"11:22:33:44:55:66", std::to_string(KEYBOARD_BLE_RIGHT)}));
 ```
 Search in the code for all appearances of `KEYBOARD_BLE_RIGHT_FIRETV` to see exactly what has to be done.
 
