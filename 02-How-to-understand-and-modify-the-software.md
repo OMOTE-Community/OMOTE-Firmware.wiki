@@ -361,7 +361,7 @@ You have to do the following steps:
 * repeat the procedure until all needed media players have been bonded
 
 For testing purposes, you also have `stop advertising` as a button on the GUI.
-And you have a dropdown to start a directed advertisement to an already bonded peer.
+And you have a dropdown to start a direct advertisement to an already bonded peer.
 
 Remark: the number of devices that can be bonded to OMOTE is limited. The default is three devices.
 If you need more, please change `platformio.ini` accordingly.
@@ -379,7 +379,7 @@ Normally, BLE keyboard commands are defined without a specific address this comm
 ```
 If such a command is being used at runtime, either
 * the already connected device is being used
-* or in case no device is yet connected, a (non directed) advertisement is being started
+* or in case no device is yet connected, a (non direct) advertisement is being started
 
 If you want a BLE keyboard command to be sent to a specific device, you can define it as following
 ```
