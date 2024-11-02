@@ -321,6 +321,20 @@ In branch [multiple-BLE-devices](https://github.com/CoretechR/OMOTE/tree/multipl
 
 **Take care: If you switch between master branch and the feature branch, you always have to delete all bonds before flashing the new firmware. Otherwise, it will simply not work (when switching from master to the feature branch) or the OMOTE will even crash on startup (when switching from the feature branch to master). This is a limitation of the NimBLE library and hopfully will be fixed. The feature branch uses a newer, unstable version of the NimBLE library, because only in this version direct advertising works (see below why this is needed).**
 
+Going from master branch to feature branch:
+* flash feature branch
+* delete all bonds with the new GUI (see below)
+* repair all devices
+
+Going from feature branch to master branch:
+* first, before going to the master branch, use the new GUI to delete all bonds
+* flash master branch
+* repair all devices
+
+If you are stuck and not being able to delete the bonds, you can erase the complete flash. Doing so, all other settings will also be deleted. To erase the flash, use PlatformIO in Visual Studio Code:
+
+![image](https://github.com/user-attachments/assets/329cb688-d6a6-4052-bc45-33f1f8928316)
+
 Since the underlying library [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino) supports only one connection at the same time, we have to switch the connection at runtime.
 
 For this to work, you have to
