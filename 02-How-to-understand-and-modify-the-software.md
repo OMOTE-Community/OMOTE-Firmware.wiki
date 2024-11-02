@@ -335,6 +335,7 @@ If you are stuck and not being able to delete the bonds, you can erase the compl
 
 ![image](https://github.com/user-attachments/assets/329cb688-d6a6-4052-bc45-33f1f8928316)
 
+#### Only one connection at the same time
 Since the underlying library [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino) supports only one connection at the same time, we have to switch the connection at runtime.
 
 For this to work, you have to
