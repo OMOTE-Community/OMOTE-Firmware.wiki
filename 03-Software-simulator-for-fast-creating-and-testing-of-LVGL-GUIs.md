@@ -1,7 +1,7 @@
 # What the simulator can do
 If you adjust the software to your needs, most likely you will need several iterations. Each time you have to compile the firmware, upload it to your ESP32 and test the result. Especially creating the LVGL screens is new to most of the users, so a lot of iterations are needed.
 
-This is where the software simulator comes in place. You can compile and run the OMOTE code on your local Windows, Linux or macOS machine, showing the LVGL screens. Exactly the same code is used in the simulator as when you compile the firmware.
+This is where the software simulator comes in place. You can compile and run the OMOTE code on your local Windows, Linux, or macOS machine, showing the LVGL screens. Exactly the same code is used in the simulator as when you compile the firmware.
 
 The simulator runs in Visual Studio Code (not Visual Studio) with PlatformIO. This is what you need anyway for compiling the firmware. No need for any other compiler or development environment. No Visual Studio is needed as often used in other LVGL simulators.
 
@@ -85,6 +85,18 @@ Choose `env:windows_32bit` when using MINGW32.<br>
   * sudo apt install libsdl2-dev
 
 Always choose `env:linux_64bit`. 32 bit will not work, because default installations of Linux and WSL2 are 64 bit.
+
+### macOS
+Install [Homebrew](https://brew.sh/), if not yet done:
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+After that, install `SDL2`:
+```
+brew install sdl2
+```
+
+In PlatformIO, choose `env:macOS`.
 
 # How switching between ESP32 and the simulator works
 All code in folder `src\` is not depending on a specific hardware or compiler and almost not on the Arduino framework. Only `Serial.print` statements, `delay()` and `millis()` are still allowed in the code in folder `src\`.
