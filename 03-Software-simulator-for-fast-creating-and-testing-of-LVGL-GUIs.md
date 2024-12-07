@@ -1,7 +1,7 @@
 # What the simulator can do
 If you adjust the software to your needs, most likely you will need several iterations. Each time you have to compile the firmware, upload it to your ESP32 and test the result. Especially creating the LVGL screens is new to most of the users, so a lot of iterations are needed.
 
-This is where the software simulator comes in place. You can compile and run the OMOTE code on your local Windows or Linux machine, showing the LVGL screens. Exactly the same code is used in the simulator as when you compile the firmware.
+This is where the software simulator comes in place. You can compile and run the OMOTE code on your local Windows, Linux or macOS machine, showing the LVGL screens. Exactly the same code is used in the simulator as when you compile the firmware.
 
 The simulator runs in Visual Studio Code (not Visual Studio) with PlatformIO. This is what you need anyway for compiling the firmware. No need for any other compiler or development environment. No Visual Studio is needed as often used in other LVGL simulators.
 
@@ -13,7 +13,7 @@ What is not working in the simulator is anything where the ESP32 hardware is nee
 * sleep and wakeup
 * the last used scene and screen are not saved. After restart, you start with no scene and the first screen.
 
-Sending MQTT messages is supported in all environments (Linux, WSL2, Windows).
+Sending MQTT messages is supported in all environments (Linux, WSL2, Windows, macOS).
 
 ## How fast is it
 Using the simulator saves a lot of time. And using Linux/WSL2 over Windows also saves a lot of time (both for compiling the firmware and using the simulator). Later it will be briefly explained on how to setup WSL2.
@@ -42,11 +42,11 @@ In PlatformIO IDE, you have to
 
 There are two environments available:
 
-&nbsp; | env:linux_64bit | env:windows_64bit | env:windows_32bit
------------- | ------------- | ------------- | -------------
-running with | Linux, WSL2 | Windows (MINGW64) | Windows (MINGW32)
-LVGL memory (default) | 64k | 64k | 32k (same as on ESP32)
-remarks | more memory is needed, which is not a problem, but LVGL memory usage shows different values than on ESP32 | more memory is needed, which is not a problem, but LVGL memory usage shows different values than on ESP32 | LVGL needs exactly the same memory as on the ESP32
+&nbsp; | env:linux_64bit | env:windows_64bit | env:windows_32bit | env:macOS
+------------ | ------------- | ------------- | ------------- | -------------
+running with | Linux, WSL2 | Windows (MINGW64) | Windows (MINGW32) | macOS
+LVGL memory (default) | 64k | 64k | 32k (same as on ESP32) | 64k
+remarks | more memory is needed, which is not a problem, but LVGL memory usage shows different values than on ESP32 | more memory is needed, which is not a problem, but LVGL memory usage shows different values than on ESP32 | LVGL needs exactly the same memory as on the ESP32 | very similar to env:linux_64bit
 
 The example in the GIF above was recorded on Windows 11, using WSL2, and is in real time.
 
@@ -93,7 +93,7 @@ In case of the simulator, the remaining Arduino related code in folder `src\` is
 
 All access to the hardware has to be done in file `src\applicationInternal\hardware\hardwarePresenter.cpp`. This file includes the file `hardware\hardwareLayer.h`. In this header file, the magic happens.
 
-Depending on if you are compiling the firmware for an ESP32, or if you want to use the simulator on Windows/WSL2/Linux, the correct hardware related header files are included.<br>All files in folder `hardware\ESP32\` are for the ESP32 - including a lot of Arduino related code.<br>All files in folder `hardware\windows_linux\` are for Windows/WSL2/Linux - having no Arduino related code at all.
+Depending on if you are compiling the firmware for an ESP32, or if you want to use the simulator on Windows/WSL2/Linux/macOS, the correct hardware related header files are included.<br>All files in folder `hardware\ESP32\` are for the ESP32 - including a lot of Arduino related code.<br>All files in folder `hardware\windows_linux\` are for Windows/WSL2/Linux/macOS - having no Arduino related code at all.
 
 ```
 hardware/
