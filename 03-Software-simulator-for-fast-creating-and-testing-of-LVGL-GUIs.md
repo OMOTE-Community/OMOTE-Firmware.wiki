@@ -61,7 +61,7 @@ But prior to the compiler being successful, you have to install some software.
 ------------ | ------------- | -------------
 add the following paths<br>to your environment variable PATH | C:\msys64\usr\bin<br>C:\msys64\mingw64\bin | C:\msys64\usr\bin<br>C:\msys64\mingw32\bin
 go to Windows start menu and start a shell| "MSYS2 MINGW64" | "MSYS2 MINGW32"
-in the MINGW shell, install<br>the following packages | pacman -S mingw-w64-x86_64-gcc<br>pacman -S mingw-w64-x86_64-gdb<br>pacman -S mingw-w64-x86_64-SDL2 | pacman -S mingw-w64-i686-gcc<br>pacman -S mingw-w64-i686-gdb <br>pacman -S mingw-w64-i686-SDL2
+in the MINGW shell, install<br>the following packages | pacman -S mingw-w64-x86_64-gcc<br>pacman -S mingw-w64-x86_64-gdb<br>pacman -S mingw-w64-x86_64-SDL2<br>pacman -S mingw-w64-x86_64-SDL2_image | pacman -S mingw-w64-i686-gcc<br>pacman -S mingw-w64-i686-gdb <br>pacman -S mingw-w64-i686-SDL2<br>pacman -S mingw-w64-i686-SDL2_image
 
 * **you need to restart Visual Studio Code so that the changed path is recognized. After restart, open a terminal in VSC and check if the path is correct**
 
@@ -81,7 +81,7 @@ Choose `env:windows_32bit` when using MINGW32.<br>
   * sudo apt install git
   * sudo apt install gcc
   * sudo apt install g++
-  * sudo apt install libsdl2-dev
+  * sudo apt install libsdl2-dev libsdl2-image-dev
 
 Always choose `env:linux_64bit`. 32 bit will not work, because default installations of Linux and WSL2 are 64 bit.
 
@@ -92,7 +92,7 @@ Install [Homebrew](https://brew.sh/), if not yet done:
 ```
 After that, install `SDL2`:
 ```
-brew install sdl2
+brew install sdl2 sdl2_image
 ```
 
 In PlatformIO, choose `env:macOS`.
