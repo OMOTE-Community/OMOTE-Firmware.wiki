@@ -31,6 +31,10 @@ This is how the running simulator looks like on Windows. In the background you c
 
 <img width="700" alt="Windows Simulator" src="https://github.com/CoretechR/OMOTE/assets/14290221/fcd9bf7f-c4af-49d9-9ee9-16ecb3553182">
 
+Simulator with keypad running on macOS:
+
+<img width="500" alt="Windows Simulator with keypad" src="https://github.com/user-attachments/assets/7c1c2565-23f0-4778-b30d-541c86ef14b1">
+
 # How to setup
 The simulator was tested with Windows 11, WSL2 (Ubuntu) and Ubuntu 22.04 (standalone).
 In PlatformIO IDE, you have to
