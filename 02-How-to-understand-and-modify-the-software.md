@@ -317,21 +317,23 @@ You simply have to set `-D ENABLE_BLUETOOTH=1` and `-D ENABLE_KEYBOARD_BLE=1` in
 Doing so, OMOTE automatically goes into advertising mode on startup. You can pair your BLE device, or if it is already paired, it should automatically connect.
 
 ### feature branch "multiple-BLE-devices": support for multiple BLE devices
-In branch [multiple-BLE-devices](https://github.com/CoretechR/OMOTE/tree/multiple-BLE-devices) there is support for more than one BLE device, e.g. if you have both a Fire TV and a NVIDIA Shield TV (currently not yet being published, please have a little more patience).
+In branch [multiple-BLE-devices](https://github.com/CoretechR/OMOTE/tree/multiple-BLE-devices) there is support for more than one BLE device, e.g. if you have both a Fire TV and a NVIDIA Shield TV.
 
-**Take care: If you switch between master branch and the feature branch, you always have to delete all bonds before flashing the new firmware. Otherwise, it will simply not work (when switching from master to the feature branch) or the OMOTE will even crash on startup (when switching from the feature branch to master). This is a limitation of the NimBLE library and hopfully will be fixed. The feature branch uses a newer, unstable version of the NimBLE library, because only in this version direct advertising works (see below why this is needed).**
+The feature branch uses a newer, unstable version of the NimBLE library, because only in this version direct advertising works (see below why this is needed). This new library regularly has breaking changes. So if the OMOTE feature branch does not compile, please open in issue.
+
+**Take care: If you switch between master branch and the feature branch, all bonds will automatically been deleted. This is necessary because of a breaking change in the underlying nimble library.**
 
 Going from master branch to feature branch:
 * flash feature branch
-* delete all bonds with the new GUI (see below)
-* repair all devices
+* all existing bonds with automatically been deleted
+* pair all your devices again
 
 Going from feature branch to master branch:
-* first, before going to the master branch, use the new GUI to delete all bonds
 * flash master branch
-* repair all devices
+* all existing bonds with automatically been deleted
+* pair all your devices again
 
-If you are stuck and not being able to delete the bonds, you can erase the complete flash. Doing so, all other settings will also be deleted. To erase the flash, use PlatformIO in Visual Studio Code:
+If for any reason you think the bonds storage is messed up and you are not being able to delete the bonds, you can erase the complete flash. Doing so, all other settings will also be deleted. To erase the flash, use PlatformIO in Visual Studio Code:
 
 ![image](https://github.com/user-attachments/assets/329cb688-d6a6-4052-bc45-33f1f8928316)
 
