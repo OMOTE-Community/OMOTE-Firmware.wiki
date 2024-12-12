@@ -48,7 +48,7 @@ In OMOTE, devices are described with their capabilities they can provide. A devi
 * media players like DVD player, Apple TV, etc.
 * smart home devices that can be controlled with MQTT messages
 * the BLE keyboard is a special device that can be used to control any device which is paired to the OMOTE, e.g. a Fire TV. Such devices don't need to be defined in OMOTE, they simply have to be paired to the BLE keyboard.<br>
-Remark: if you want to connect more than one device via BLE, currently you have to use the feature branch "multiple-BLE-devices" (currently not yet being published, please have a little more patience). Please see section [pairing BLE devices](https://github.com/CoretechR/OMOTE/wiki/02-How-to-understand-and-modify-the-software#pairing-ble-devices). Or you can use the [MQTT keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard). You can have as many MQTT keyboards as you want.
+Remark: if you want to connect more than one device via BLE, currently you have to use the feature branch "multiple-BLE-devices". Please see section [pairing BLE devices](https://github.com/CoretechR/OMOTE/wiki/02-How-to-understand-and-modify-the-software#pairing-ble-devices). Or you can use the [MQTT keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard). You can have as many MQTT keyboards as you want.
 
 Each device definition is placed in a separate folder. The definition of a device is simply a list of commands a device can receive.
 * the *.h file lists all available commands (e.g. Volume up, Power toggle etc.)
