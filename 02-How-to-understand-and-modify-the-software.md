@@ -48,7 +48,8 @@ In OMOTE, devices are described with their capabilities they can provide. A devi
 * media players like DVD player, Apple TV, etc.
 * smart home devices that can be controlled with MQTT messages
 * the BLE keyboard is a special device that can be used to control any device which is paired to the OMOTE, e.g. a Fire TV. Such devices don't need to be defined in OMOTE, they simply have to be paired to the BLE keyboard.<br>
-Remark: if you want to connect more than one device via BLE, currently you have to use the feature branch "multiple-BLE-devices". Please see section [pairing BLE devices](https://github.com/CoretechR/OMOTE/wiki/02-How-to-understand-and-modify-the-software#pairing-ble-devices). Or you can use the [MQTT keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard). You can have as many MQTT keyboards as you want.
+If you want to connect more than one device via BLE (e.g. a Fire TV and a NVIDIA Shield TV), please read carefully section [pairing BLE devices](https://github.com/CoretechR/OMOTE/wiki/02-How-to-understand-and-modify-the-software#pairing-ble-devices).<br>
+If you have trouble to connect more than one BLE device, you could use the [MQTT keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard) instead to connect e.g. to a Fire TV. You can have as many MQTT keyboards as you want, if your setup has more than one device that needs to be controlled with a keyboard.
 
 Each device definition is placed in a separate folder. The definition of a device is simply a list of commands a device can receive.
 * the *.h file lists all available commands (e.g. Volume up, Power toggle etc.)
@@ -310,28 +311,40 @@ Most likely you want to add special handling when a MQTT message has arrived. Fo
 You can send a MQTT message from OMOTE to your home automation software as soon as WiFi is available in OMOTE. As response, your home automation software could send the states of the smart home devices known to OMOTE. See function `void receiveWiFiConnected_cb()` in file `/src/applicationInternal/commandHandler.cpp`
 
 ## Pairing BLE devices
-### master branch: support for only one single BLE device
-On master branch, currently only one single BLE device (e.g. a media player) is supported. You can pair for example your OMOTE with a Fire TV.
-You simply have to set `-D ENABLE_BLUETOOTH=1` and `-D ENABLE_KEYBOARD_BLE=1` in `platformio.ini`.
+First you have to decide if you want to pair only one single device to OMOTE, or if you need two ore more (e.g. a Fire TV and a NVIDIA Shield TV).
 
-Doing so, OMOTE automatically goes into advertising mode on startup. You can pair your BLE device, or if it is already paired, it should automatically connect.
+If you need to pair two ore more devices, you have to use an unstable branch of the underlying NimBLE library. The disadvantage of this unstable branch is that it regularly has breaking changes. OMOTE tries to keep up with them, but it is not guaranteed that the OMOTE software can be compiled with the unstable branch at any time.
 
-### feature branch "multiple-BLE-devices": support for multiple BLE devices
-In branch [multiple-BLE-devices](https://github.com/CoretechR/OMOTE/tree/multiple-BLE-devices) there is support for more than one BLE device, e.g. if you have both a Fire TV and a NVIDIA Shield TV.
+So stay with the latest stable release of NimBLE if you only need to pair one single device with OMOTE.
 
-The feature branch uses a newer, unstable version of the NimBLE library, because only in this version direct advertising works (see below why this is needed). This new library regularly has breaking changes. So if the OMOTE feature branch does not compile, please open in issue.
+### One single BLE device
+This is the default setting. You don't have to change anything in the code if you want to pair only one single device.
+Only check if `-D ENABLE_BLUETOOTH=1` and `-D ENABLE_KEYBOARD_BLE=1` is set in `platformio.ini`
 
-**Take care: If you switch between master branch and the feature branch, all bonds will automatically been deleted. This is necessary because of a breaking change in the underlying nimble library.**
+The latest stable release of NimBLE is automatically used if this line is active in `platformio.ini` (the second line must be commented)
+```
+h2zero/NimBLE-Arduino@^1.4.3
+;https://github.com/h2zero/NimBLE-Arduino#master
+```
+Simply go to this GUI and press `Start advertising`. You can watch the pairing process on the GUI.
 
-Going from master branch to feature branch:
-* flash feature branch
-* all existing bonds with automatically been deleted
-* pair all your devices again
+![BLE_pairing_small](https://github.com/user-attachments/assets/1b59a3ee-6754-4b20-bbcc-83e69294ae9f)
 
-Going from feature branch to master branch:
-* flash master branch
-* all existing bonds with automatically been deleted
-* pair all your devices again
+If the device was successfully paired, it will automatically reconnect after OMOTE reboots.
+
+### Two or more BLE devices
+As already said, you have to use an unstable branch of the underlying NimBLE library to connect more than one BLE device.
+
+To use this branch, you have to have this setting in `platformio.ini` (the first line must be commented)
+```
+;h2zero/NimBLE-Arduino@^1.4.3
+https://github.com/h2zero/NimBLE-Arduino#master
+```
+And check if `-D ENABLE_BLUETOOTH=1` and `-D ENABLE_KEYBOARD_BLE=1` is set in `platformio.ini`
+
+Only in this unstable branch of the NimBLE library direct advertising works (see below why this is needed). This unstable branch regularly has breaking changes. So if OMOTE does not compile when using the unstable NimBLE branch, please open in issue.
+
+**Take care: If you switch between the stable and unstable version of NimBLE, all bonds will automatically been deleted. This is necessary because of a breaking change in the underlying nimble library. So if you switch the NimBLE version, you have to pair again all of your devices!**
 
 If for any reason you think the bonds storage is messed up and you are not being able to delete the bonds, you can erase the complete flash. Doing so, all other settings will also be deleted. To erase the flash, use PlatformIO in Visual Studio Code:
 
