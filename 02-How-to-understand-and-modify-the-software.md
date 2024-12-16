@@ -342,7 +342,7 @@ https://github.com/h2zero/NimBLE-Arduino#master
 ```
 And check if `-D ENABLE_BLUETOOTH=1` and `-D ENABLE_KEYBOARD_BLE=1` is set in `platformio.ini`
 
-Only in this unstable branch of the NimBLE library direct advertising works (see below why this is needed). This unstable branch regularly has breaking changes. So if OMOTE does not compile when using the unstable NimBLE branch, please open in issue.
+Only in this unstable branch of the NimBLE library direct advertising works (see below why this is needed). This unstable branch regularly has breaking changes. So if OMOTE does not compile when using the unstable NimBLE branch, please open an issue.
 
 **Take care: If you switch between the stable and unstable version of NimBLE, all bonds will automatically been deleted. This is necessary because of a breaking change in the underlying nimble library. So if you switch the NimBLE version, you have to pair again all of your devices!**
 
