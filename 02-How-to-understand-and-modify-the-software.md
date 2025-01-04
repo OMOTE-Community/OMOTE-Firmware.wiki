@@ -12,7 +12,7 @@ device_yamahaAmp | AV receiver | IR (NEC) | full set of IR commands for Yamaha R
 device_appleTV   | Apple TV media player  | IR (SONY) | only a small set of IR commands
 device_smarthome | control your smart home with MQTT | MQTT | example on how to switch and set brightness of a bulb 
 device_keyboard_ble | BLE keyboard that can be connected to a media player | BLE | can be used to connect to e.g. a Fire TV or anything else that can be controlled with an BLE keyboard
-device_keyboard_mqtt | a special "keyboard" that can send MQTT messages | MQTT | Can be used together with [another ESP32 emulating a hardware keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard) that can be connected to a media player with an USB port. Use this if you can't or don't want to connect your media player with BLE to the OMOTE (BLE needs lot of resources on the OMOTE)
+device_keyboard_mqtt | a special "keyboard" that can send MQTT messages | MQTT | Can be used together with [another ESP32 emulating an USB keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard) that can be connected to a media player with an USB port. Use this if you can't or don't want to connect your media player with BLE to the OMOTE (BLE needs lot of resources on the OMOTE)
 
 The devices above are used for the demo application. Commands of all these devices are either used by the gui or by hardware keys.
 
@@ -182,7 +182,7 @@ Switching from the scene specific list back to the scene selection gui in "main_
 * do a "swipe down" from top of the screen
 * click on the scene name in the header bar at top of the screen
 * click on the gui name in the page indicator at bottom of the screen
-* hit the "back" button on the hardware keyboard
+* hit the "back" button on the keypad
 * programmatically with `executeCommand(SCENE_SELECTION);`
 
 You can also directly jump from the scene specific list to the "main_gui_list" and back. The last active GUI from each list is automatically activated again. This can be achieved by
@@ -471,7 +471,7 @@ What can you do if lvgl memory is getting low:
 What can you do if ESP32 heap is getting low:
 * reduce lvgl static memory, if possible (`-D LV_MEM_SIZE=` in `platformio.ini`)
 * deactivate WiFi and MQTT if possible
-* deactivate BLE and use the [ESP32 emulating a hardware keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard)
+* deactivate BLE and use the [ESP32 emulating a USB keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard)
 * use only one draw buffer for lvgl, this saves 15360 bytes RAM. Comment out `#define useTwoBuffersForlvgl` in file `guiBase.h`
 
 # Architectural overview
