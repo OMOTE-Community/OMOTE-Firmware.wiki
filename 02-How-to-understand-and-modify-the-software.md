@@ -37,6 +37,20 @@ If you simply want to use this setup and to see how it looks like, then
 * if you want to use the BLE keyboard, check if `-D ENABLE_BLUETOOTH=1` and `-D ENABLE_KEYBOARD_BLE=1` is set in `platformio.ini`
 * compile the firmware and upload it to your OMOTE
 
+## Which is the right firmware to compile
+
+You have to select the correct PlatformIO environment to compile the correct firmware.
+
+&nbsp; | env:esp32-Rev1toRev4 | env:esp32-s3-Rev5andHigher | env:esp32_testboard-Rev1toRev4 | env:esp32-s3_testboard-Rev5andHigher
+------------ | ------------- | ------------- | ------------- | -------------
+hardware revision | 1-4 | >=5 | 1-4 | >=5
+chip | ESP32 | ESP32-S3 | ESP32 | ESP32-S3
+purpose | full firmware | full firmware | only for testing the board<br>use this if you get a new OMOTE PCB| only for testing the board<br>use this if you get a new OMOTE PCB
+
+Remember to also set `-D OMOTE_HARDWARE_REV=x` to the correct hardware revision you have. Be careful to set this define in the correct PlatformIO environment.
+
+## I want more
+
 If you want to understand how to adjust the software to your needs, please continue reading the next sections.
 
 # Basic concepts
@@ -317,6 +331,13 @@ If you need to pair two ore more devices, you have to use an unstable branch of 
 
 So stay with the latest stable release of NimBLE if you only need to pair one single device with OMOTE.
 
+Important: probably because of a software limitation in the underlying library, currently it is not possible to pair two or more devices with the ESP32-S3, which is used in hardware revision 5 or higher.
+
+&nbsp; | NimBLE 1.4.3 | NimBLE master
+------------ | ------------- | -------------
+ESP32 (rev 1-4) | single device: yes<br>multiple devices: no | single device: yes<br>multiple devices: yes
+ESP32-S3 (rev >=5) | single device: yes<br>multiple devices: no | single device: yes<br>multiple devices: no
+
 ### One single BLE device
 This is the default setting. You don't have to change anything in the code if you want to pair only one single device.
 Only check if `-D ENABLE_BLUETOOTH=1` and `-D ENABLE_KEYBOARD_BLE=1` is set in `platformio.ini`
@@ -433,6 +454,10 @@ These timeouts are only relevant if you have to change the connection between de
 
 # Memory
 The ESP32 has only limited memory. If you are using WiFi, BLE and lvgl at the same time, you quickly run into memory issues.
+
+Up to hardware revision 4, an ESP32-PICO-D4 with 4 MB flash and no PSRAM was used. Memory was short, and some optimizations needed to be done.
+
+Beginning with hardware revision 5, most of this whole section is not needed any longer. In rev 5, an ESP32-S3 N16R8 was introduced, which has 16 MB flash and 8 MB PSRAM. WiFi, BLE and lvgl can make use of the PSRAM, so memory is not limiting any more.
 
 Please see this very detailed discussion about [memory usage and optimization](https://github.com/CoretechR/OMOTE/discussions/59), if you are interested. If you are only interested in the most important results of this analysis, please stay here, and continue reading.
 
