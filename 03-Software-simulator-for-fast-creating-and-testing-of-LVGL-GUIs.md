@@ -43,7 +43,7 @@ In PlatformIO IDE, you have to
 * click on `Build` or `Upload`
 <img width="1000" alt="PlatformIOEnvironment" src="https://github.com/CoretechR/OMOTE/assets/14290221/9dc9e600-026f-4f43-9376-cd5f7223eb88">
 
-There are two environments available:
+There are four environments available:
 
 &nbsp; | env:linux_64bit | env:windows_64bit | env:windows_32bit | env:macOS
 ------------ | ------------- | ------------- | ------------- | -------------
