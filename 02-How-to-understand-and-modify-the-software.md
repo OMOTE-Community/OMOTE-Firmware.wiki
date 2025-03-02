@@ -1,4 +1,12 @@
 # Getting started
+
+## Setup of PlatformIO
+You need to have PlatformIO running, and you need to know how to compile and flash your own firmware with PlatformIO. If you haven't done this before, please first read this documentation or go through one of the very good tutorials already available.
+
+* https://docs.platformio.org/en/latest/integration/ide/vscode.html#ide-vscode
+* https://docs.platformio.org/en/latest/integration/ide/vscode.html#ide-vscode-toolbar
+
+## Supported devices
 OMOTE can be used with almost any device that can be controlled with
 * IR signals (infrared)
 * MQTT messages
@@ -26,7 +34,6 @@ TV  | LG 42LA6208-ZA
 AV receiver | Denon AVR-S660H <br> LG SOUNDBAR Remote AKB73575421
 media player | LG BLURAY Remote AKB73896401 <br> SAMSUNG BLURAY AKB73896401 <br> NVIDIA SHIELD TV
 misc | Air Conditioner DeLonghi PAC N81
-
 
 ## What is the minimum you have to do?
 If you simply want to use this setup and to see how it looks like, then
