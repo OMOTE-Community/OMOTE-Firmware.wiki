@@ -282,7 +282,7 @@ If you want to use one of these devices, then
 * list all the available commands in the header file
 * register the commands in the cpp file
 * register device in `main.cpp` with a call to `register_device_*()`
-* if you need a different kind if IR code to be sent which is currently not supported, add it to `enum IRprotocols` in file `/src/applicationInternal/hardware/hardwarePresenter.h` and also add it in `/hardware/ESP32/infrared_sender_hal_esp32.cpp` or ask for support
+* if you need support for an IR protocol which is currently not supported, add default values for `nbits` and `repeat` in `void getProtocolDefaultBitsAndRepeat(...)` in file `/hardware/ESP32/infrared_sender_hal_esp32.cpp`. Almost all possible protocols can be used in code, see list in file `/src/applicationInternal/hardware/IRremoteProtocols.h`. Only `nbits` and `repeat` might need to be added.
 
 Remark: to save memory, remove the devices not needed by you, at least by commenting the call to `register_device_*()`
 
