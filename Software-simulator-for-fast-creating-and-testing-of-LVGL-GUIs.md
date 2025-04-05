@@ -29,7 +29,7 @@ Flashing the ESP32 needs 30 sec (included in the numbers above).
 ## How does it look like
 This is how the running simulator looks like on Windows. In the background you can see the log messages.
 
-<img width="700" alt="Windows Simulator" src="https://github.com/CoretechR/OMOTE/assets/14290221/fcd9bf7f-c4af-49d9-9ee9-16ecb3553182">
+<img width="700" alt="Windows Simulator" src="https://github.com/OMOTE-Community/OMOTE-Firmware/assets/14290221/fcd9bf7f-c4af-49d9-9ee9-16ecb3553182">
 
 Simulator with keypad running on macOS:
 
@@ -41,7 +41,7 @@ In PlatformIO IDE, you have to
 * choose the PlatformIO environment you want to use
 * wait until PlatformIO has switched the environment. This may take some time if you never used this environment before
 * click on `Build` or `Upload`
-<img width="1000" alt="PlatformIOEnvironment" src="https://github.com/CoretechR/OMOTE/assets/14290221/9dc9e600-026f-4f43-9376-cd5f7223eb88">
+<img width="1000" alt="PlatformIOEnvironment" src="https://github.com/OMOTE-Community/OMOTE-Firmware/assets/14290221/9dc9e600-026f-4f43-9376-cd5f7223eb88">
 
 There are four environments available:
 
@@ -71,7 +71,7 @@ in the MINGW shell, install<br>the following packages | pacman -S mingw-w64-x86_
 
 The debugger `gdb` is only needed if you plan to debug the software. Try it and see if it is helpful for you. To me it is extremely helpful. Have you ever tried debugging ESP32 code? A nightmare.
 
-<img width="1000" alt="Debugging" src="https://github.com/CoretechR/OMOTE/assets/14290221/67d085a0-5f67-4bdc-8088-b5b57216a568">
+<img width="1000" alt="Debugging" src="https://github.com/OMOTE-Community/OMOTE-Firmware/assets/14290221/67d085a0-5f67-4bdc-8088-b5b57216a568">
 
 You can install the packages both for MINGW64 and MINGW32, but you can only use one at the same time. Switching the environment in PlatformIO is not enough. For using the other compiler, you have to change the path and to restart Visual Studio Code. After restart, open a terminal in VSC and check if the path is correct.
 
