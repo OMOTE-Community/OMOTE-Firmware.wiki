@@ -20,7 +20,7 @@ device_yamahaAmp | AV receiver | IR (NEC) | full set of IR commands for Yamaha R
 device_appleTV   | Apple TV media player  | IR (SONY) | only a small set of IR commands
 device_smarthome | control your smart home with MQTT | MQTT | example on how to switch and set brightness of a bulb 
 device_keyboard_ble | BLE keyboard that can be connected to a media player | BLE | can be used to connect to e.g. a Fire TV or anything else that can be controlled with an BLE keyboard
-device_keyboard_mqtt | a special "keyboard" that can send MQTT messages | MQTT | Can be used together with [another ESP32 emulating an USB keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard) that can be connected to a media player with an USB port. Use this if you can't or don't want to connect your media player with BLE to the OMOTE (BLE needs lot of resources on the OMOTE)
+device_keyboard_mqtt | a special "keyboard" that can send MQTT messages | MQTT | Can be used together with [another ESP32 emulating an USB keyboard](https://github.com/OMOTE-Community/esp32-mqtt-keyboard) that can be connected to a media player with an USB port. Use this if you can't or don't want to connect your media player with BLE to the OMOTE (BLE needs lot of resources on the OMOTE)
 
 The devices above are used for the demo application. Commands of all these devices are either used by the gui or by hardware keys.
 
@@ -69,8 +69,8 @@ In OMOTE, devices are described with their capabilities they can provide. A devi
 * media players like DVD player, Apple TV, etc.
 * smart home devices that can be controlled with MQTT messages
 * the BLE keyboard is a special device that can be used to control any device which is paired to the OMOTE, e.g. a Fire TV. Such devices don't need to be defined in OMOTE, they simply have to be paired to the BLE keyboard.<br>
-If you want to connect more than one device via BLE (e.g. a Fire TV and a NVIDIA Shield TV), please read carefully section [pairing BLE devices](https://github.com/CoretechR/OMOTE/wiki/02-How-to-understand-and-modify-the-software#pairing-ble-devices).<br>
-If you have trouble to connect more than one BLE device, you could use the [MQTT keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard) instead to connect e.g. to a Fire TV. You can have as many MQTT keyboards as you want.
+If you want to connect more than one device via BLE (e.g. a Fire TV and a NVIDIA Shield TV), please read carefully section [pairing BLE devices](https://github.com/OMOTE-Community/OMOTE-Firmware/wiki/How-to-understand-and-modify-the-firmware#pairing-ble-devices).<br>
+If you have trouble to connect more than one BLE device, you could use the [MQTT keyboard](https://github.com/OMOTE-Community/esp32-mqtt-keyboard) instead to connect e.g. to a Fire TV. You can have as many MQTT keyboards as you want.
 
 Each device definition is placed in a separate folder. The definition of a device is simply a list of commands a device can receive.
 * the *.h file lists all available commands (e.g. Volume up, Power toggle etc.)
@@ -184,9 +184,9 @@ You can trigger scene specific commands based on the currently active scene from
 OMOTE is using the [Light and Versatile Graphics Library](https://lvgl.io/). If you want to learn more about how to use lvgl, [this is a good starting point](https://docs.lvgl.io/8.3/overview/index.html).
 
 The library is very powerful, but also resource demanding, at least for an ESP32. Lack of memory has been an issue in the past.
-Most of the problems are solved, but you should read section [memory](https://github.com/CoretechR/OMOTE/wiki/How-to-understand-and-modify-the-software#memory).
+Most of the problems are solved, but you should read section [memory](https://github.com/OMOTE-Community/OMOTE-Firmware/wiki/How-to-understand-and-modify-the-firmware#memory).
 
-Important: If you are creating new guis, you may find it difficult and time consuming to write correct lvgl code and to test it on the ESP32. You can significantly speed up the development of guis with [use of the software simulator](https://github.com/CoretechR/OMOTE/wiki/03-Software-simulator-for-fast-creating-and-testing-of-LVGL-GUIs)
+Important: If you are creating new guis, you may find it difficult and time consuming to write correct lvgl code and to test it on the ESP32. You can significantly speed up the development of guis with [use of the software simulator](https://github.com/OMOTE-Community/OMOTE-Firmware/wiki/Software-simulator-for-fast-creating-and-testing-of-LVGL-GUIs)
 
 #### Scene specific guis
 There is a so called "main_gui_list" which consists by default of all guis you have registered. You can swipe horizontally between the guis. By default, the first gui in the "main_gui_list" is the "scene selection gui".
@@ -212,7 +212,7 @@ You can also directly jump from the scene specific list to the "main_gui_list" a
 
 This is how the gui lists of the predefined example look like:
 
-<img width="700" alt="default gui lists 2" src="https://github.com/CoretechR/OMOTE/assets/14290221/191c9609-c80f-48a6-8362-debcc78176bf">
+<img width="700" alt="default gui lists 2" src="https://github.com/OMOTE-Community/OMOTE-Firmware/assets/14290221/191c9609-c80f-48a6-8362-debcc78176bf">
 
 If you want to have only one single list of guis (the "main_gui_list"), available in all of the scenes, and no scene specific gui lists, then set `-D USE_SCENE_SPECIFIC_GUI_LIST=0` in `platformio.ini`.<br>
 If you also don't want to have the "scene selection gui", comment line `register_gui_sceneSelection();` in file `main.cpp`
@@ -301,7 +301,7 @@ As an example, the command `GUI_SMARTHOME_ACTIVATE` is used in the default key m
 
 Remark: the combination of a specific command to activate a GUI and using the command `SCENE_BACK_TO_PREVIOUS_GUI_LIST` (by default mapped to hardware key "record") is very powerful to quickly jump to a specific GUI (for finetuning a device, controlling the smart home, ...) and jump back to where you have been before.
 
-Important: If you are creating new guis, you may find it difficult and time consuming to write correct lvgl code and to test it on the ESP32. You can significantly speed up the development of guis with [use of the software simulator](https://github.com/CoretechR/OMOTE/wiki/03-Software-simulator-for-fast-creating-and-testing-of-LVGL-GUIs)
+Important: If you are creating new guis, you may find it difficult and time consuming to write correct lvgl code and to test it on the ESP32. You can significantly speed up the development of guis with [use of the software simulator](https://github.com/OMOTE-Community/OMOTE-Firmware/wiki/Software-simulator-for-fast-creating-and-testing-of-LVGL-GUIs)
 
 ## register a scene
 * take an existing scene as template and copy the two files (.h and .cpp)
@@ -466,7 +466,7 @@ Up to hardware revision 4, an ESP32-PICO-D4 with 4 MB flash and no PSRAM was use
 
 Beginning with hardware revision 5, most of this whole section is not needed any longer. In rev 5, an ESP32-S3 N16R8 was introduced, which has 16 MB flash and 8 MB PSRAM. WiFi, BLE and lvgl can make use of the PSRAM, so memory is not limiting any more.
 
-Please see this very detailed discussion about [memory usage and optimization](https://github.com/CoretechR/OMOTE/discussions/59), if you are interested. If you are only interested in the most important results of this analysis, please stay here, and continue reading.
+Please see this very detailed discussion about [memory usage and optimization](https://github.com/OMOTE-Community/OMOTE-Firmware/discussions/59), if you are interested. If you are only interested in the most important results of this analysis, please stay here, and continue reading.
 
 ## How memory optimization is done
 The conclusion of the memory analysis is that you cannot have all the GUIs in memory at the same time. To keep memory usage low, OMOTE always has only three GUIs in memory at the same time. The visible GUI is always the one in the middle. Since during swiping you can already see the previous or next GUI, these two also need to be in memory. As soon as the swiping animation ended, all GUIs are deleted and the next three are created, with the new visible one in the middle.
@@ -483,7 +483,7 @@ There are two ways to get memory statstics:
 
 To activate the status text on the screen, simply go the settings GUI and scroll to the bottom.
 
-<img width="300" alt="memory status text" src="https://github.com/CoretechR/OMOTE/assets/14290221/defd630b-ec3a-4cdb-abff-0b30352eda06">
+<img width="300" alt="memory status text" src="https://github.com/OMOTE-Community/OMOTE-Firmware/assets/14290221/defd630b-ec3a-4cdb-abff-0b30352eda06">
 
 The first is "freep heap"/"total heap", the second is "free lvgl memory"/"total lvgl memory".
 
@@ -503,7 +503,7 @@ What can you do if lvgl memory is getting low:
 What can you do if ESP32 heap is getting low:
 * reduce lvgl static memory, if possible (`-D LV_MEM_SIZE=` in `platformio.ini`)
 * deactivate WiFi and MQTT if possible
-* deactivate BLE and use the [ESP32 emulating a USB keyboard](https://github.com/KlausMu/esp32-mqtt-keyboard)
+* deactivate BLE and use the [ESP32 emulating a USB keyboard](https://github.com/OMOTE-Community/esp32-mqtt-keyboard)
 * use only one draw buffer for lvgl, this saves 15360 bytes RAM. Comment out `#define useTwoBuffersForlvgl` in file `guiBase.h`
 
 # Architectural overview
@@ -551,10 +551,10 @@ src/
 ```
 
 ## components involved at setup
-<img width="965" alt="components involved at setup" src="https://github.com/CoretechR/OMOTE/assets/14290221/0075092d-17a6-4807-9702-89bce49b4350">
+<img width="965" alt="components involved at setup" src="https://github.com/OMOTE-Community/OMOTE-Firmware/assets/14290221/0075092d-17a6-4807-9702-89bce49b4350">
 
 ## components involved for executing a simple command triggered by a hardware key
-<img width="965" alt="components involved for simple command" src="https://github.com/CoretechR/OMOTE/assets/14290221/36081e72-45d9-45f9-a02c-693fbaaeedc2">
+<img width="965" alt="components involved for simple command" src="https://github.com/OMOTE-Community/OMOTE-Firmware/assets/14290221/36081e72-45d9-45f9-a02c-693fbaaeedc2">
 
 ## components involved for executing a scene switch
-<img width="965" alt="components involved for scene" src="https://github.com/CoretechR/OMOTE/assets/14290221/24d1350c-c34c-472f-bc1e-3b7a0c3b7e40">
+<img width="965" alt="components involved for scene" src="https://github.com/OMOTE-Community/OMOTE-Firmware/assets/14290221/24d1350c-c34c-472f-bc1e-3b7a0c3b7e40">
