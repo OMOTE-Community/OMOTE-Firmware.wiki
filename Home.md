@@ -1,4 +1,4 @@
-# Welcome to the OMOTE wiki!
+# Welcome to the OMOTE Firmware wiki!
 
 ## Content
 ### <a href="https://github.com/CoretechR/OMOTE/wiki/02-How-to-understand-and-modify-the-software">Firmware</a>
