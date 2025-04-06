@@ -17,7 +17,7 @@ device | what is it used for | communication | remark
 ------------ | ------------- | ------------- | -------------
 device_samsungTV | TV showing the picture | IR (SAMSUNG) | full set of IR commands for Samsung UE32EH5300
 device_yamahaAmp | AV receiver | IR (NEC) | full set of IR commands for Yamaha RX-V359
-device_appleTV   | Apple TV media player  | IR (SONY) | only a small set of IR commands
+device_appleTV   | Apple TV media player  | IR (SONY) | full set of IR commands
 device_smarthome | control your smart home with MQTT | MQTT | example on how to switch and set brightness of a bulb 
 device_keyboard_ble | BLE keyboard that can be connected to a media player | BLE | can be used to connect to e.g. a Fire TV or anything else that can be controlled with an BLE keyboard
 device_keyboard_mqtt | a special "keyboard" that can send MQTT messages | MQTT | Can be used together with [another ESP32 emulating an USB keyboard](https://github.com/OMOTE-Community/esp32-mqtt-keyboard) that can be connected to a media player with an USB port. Use this if you can't or don't want to connect your media player with BLE to the OMOTE (BLE needs lot of resources on the OMOTE)
@@ -319,6 +319,15 @@ Important: If you are creating new guis, you may find it difficult and time cons
 
 ## register special commands
 * you can define own commands like `MY_SPECIAL_COMMAND` which is not binded to a single device. Can be used at runtime for whatever you like, e.g. for sending a sequence of commands. Search in the code for `MY_SPECIAL_COMMAND` to see an example on how to do it.
+
+## find IR codes for your device
+If you don't know the IR codes for your device, you can use the IR receiver built into OMOTE.
+
+![image](https://github.com/user-attachments/assets/d940d2aa-5351-431d-a335-b3cb00a033e8).
+
+A good practice is also to receive some of the IR codes of your device with the OMOTE receiver, and then do a search for that IR code. In most cases, you will find the other IR codes your devices understands and maybe your remote is not even able to send.
+
+Or use one of the existing IR code databases, e.g. https://github.com/probonopd/irdb
 
 ## subscribe to MQTT topics
 An example on how to subscribe to MQTT topics and to propagate received values to the gui is available.
