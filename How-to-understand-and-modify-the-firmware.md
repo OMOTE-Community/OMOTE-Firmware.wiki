@@ -468,6 +468,49 @@ The second is the time OMOTE waits after the connection has been established, be
 
 These timeouts are only relevant if you have to change the connection between devices. They are not relevant if OMOTE is already connected to the correct device.
 
+# Ghost touches
+
+"Ghost touches" (also called "phantom touches") occur when the display registers touches even though nobody is touching it. You can find related discussions by searching for "ghost touches" or "phantom touches" on the [OMOTE Discord](https://discord.gg/5PnYFAsKsG).
+
+Many users of the [Adafruit display 2770](https://www.adafruit.com/product/2770) (which is the CH280QV10-CT / CH280QV10A-CT from ChengHao Optoelectronic) experience ghost touches. Not every display is affected: a display either has the problem or it doesn't, and you will notice quickly. Temperature may also play a role, with more ghost touches occurring in cold conditions.
+
+The likely cause is that fast signals on the display data lines couple electrical noise into the touch controller's I2C bus, which runs right next to them and shares the same power rail.
+
+Further reading:
+
+* Discord discussions: [1](https://discord.com/channels/1138116475559882852/1539957251492679730/1540861974374518835), [2](https://discord.com/channels/1138116475559882852/1138117222263435425/1540693577175269456), [3](https://discord.com/channels/1138116475559882852/1138117222263435425/1540720485279600710), [4](https://discord.com/channels/1138116475559882852/1138117222263435425/1540749852395446313)
+* [Phantom touch findings in the OpenRemote firmware repo](https://github.com/LORDSn1per/OpenRemote-Firmware/blob/main/archive/remote-2.0-port/PHANTOM_TOUCH_FINDINGS.md)
+
+## Hardware revisions
+
+* **rev1 to rev5** refer to the [original PCB by Maximilian Kern](https://github.com/OMOTE-Community/OMOTE-Hardware).
+* **rev6** refers to the [OpenRemote fork by Phillip Carlson](https://github.com/LORDSn1per/OpenRemote-Hardware).
+
+The firmware in this repository will most likely work with rev6, but this has not been tested.
+
+## What you can do about ghost touches
+
+### Option 1: Use a different display
+
+You can use the display from rev6 instead. It has a separate touch connector, so you'll need to do [a bit of soldering](https://discord.com/channels/1138116475559882852/1138117222263435425/1547012204396683325) to connect it.
+
+The display is available [here](https://www.buydisplay.com/2-8-inch-240x320-ips-tft-lcd-display-panel-optional-touch-panel-wide-view). Make sure to select **"capacitive touch panel"**.
+
+### Option 2: Tweak the firmware
+
+The firmware supports two display drivers, selectable in `platformio.ini`, line `-D DISPLAY_DRIVER=x`.
+
+1. **LovyanGFX** (default) drives the screen via the ESP32-S3's LCD_CAM peripheral. It is fast and gives smoother animations, but may cause more ghost touches as a side effect.
+2. **Arduino_GFX** writes to the pins directly. It is slower and the frame rate drops noticeably, but your ghost touches may disappear.
+
+#### rev1 to rev4
+
+These revisions drive the display in SPI mode. In addition to switching drivers, you can try lowering `SPI_FREQUENCY` (default: 40 MHz), which is also set in `platformio.ini`. This setting works with both LovyanGFX and Arduino_GFX.
+
+#### rev5 and later
+
+Starting with rev5, display data is transferred in 8-bit parallel mode, and there is no explicit speed setting. Since LovyanGFX is faster than Arduino_GFX, switching to Arduino_GFX is the main thing to try if you see ghost touches.
+
 # Memory
 The ESP32 has only limited memory. If you are using WiFi, BLE and lvgl at the same time, you quickly run into memory issues.
 
