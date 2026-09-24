@@ -496,7 +496,7 @@ You can use the display from rev6 instead. It has a separate touch connector, so
 
 The display is available [here](https://www.buydisplay.com/2-8-inch-240x320-ips-tft-lcd-display-panel-optional-touch-panel-wide-view). Make sure to select **"capacitive touch panel"**.
 
-### Option 2: Tweak the firmware
+### Option 2: Use another display driver
 
 The firmware supports two display drivers, selectable in `platformio.ini`, line `-D DISPLAY_DRIVER=x`.
 
@@ -510,6 +510,9 @@ These revisions drive the display in SPI mode. In addition to switching drivers,
 #### rev5 and later
 
 Starting with rev5, display data is transferred in 8-bit parallel mode, and there is no explicit speed setting. Since LovyanGFX is faster than Arduino_GFX, switching to Arduino_GFX is the main thing to try if you see ghost touches.
+
+### Option 3: Adjust the touch sensitivity
+You can try to set `TOUCH_THRESHOLD` to a higher value, which means less sensitivity. Please see details in file `hardware/ESP32/boardtest/main_boardtest.cpp` and `hardware/ESP32/lvgl_hal_esp32.cpp`.
 
 # Memory
 The ESP32 has only limited memory. If you are using WiFi, BLE and lvgl at the same time, you quickly run into memory issues.
