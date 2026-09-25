@@ -490,18 +490,12 @@ The firmware in this repository will most likely work with rev6, but this has no
 
 ## What you can do about ghost touches
 
-### Option 1: Use a different display
-
-You can use the display from rev6 instead. It has a separate touch connector, so you'll need to do [a bit of soldering](https://discord.com/channels/1138116475559882852/1138117222263435425/1547012204396683325) to connect it.
-
-The display is available [here](https://www.buydisplay.com/2-8-inch-240x320-ips-tft-lcd-display-panel-optional-touch-panel-wide-view). Make sure to select **"capacitive touch panel"**.
-
-### Option 2: Use another display driver
+### Option 1: Use another display driver
 
 The firmware supports two display drivers, selectable in `platformio.ini`, line `-D DISPLAY_DRIVER=x`.
 
-1. **LovyanGFX** (default) drives the screen via the ESP32-S3's LCD_CAM peripheral. It is fast and gives smoother animations, but may cause more ghost touches as a side effect.
-2. **Arduino_GFX** writes to the pins directly. It is slower and the frame rate drops noticeably, but your ghost touches may disappear.
+1. **LovyanGFX** (default) drives the screen via the ESP32-S3's LCD_CAM peripheral. It is fast and gives smoother animations (~25 fps), but may cause more ghost touches as a side effect.
+2. **Arduino_GFX** (at least with the used busses Arduino_ESP32PAR8 and Arduino_ESP32SPI) writes to the pins directly. It is slower and the frame rate drops noticeably (~12 fps), but your ghost touches may disappear.
 
 #### rev1 to rev4
 
@@ -511,8 +505,14 @@ These revisions drive the display in SPI mode. In addition to switching drivers,
 
 Starting with rev5, display data is transferred in 8-bit parallel mode, and there is no explicit speed setting. Since LovyanGFX is faster than Arduino_GFX, switching to Arduino_GFX is the main thing to try if you see ghost touches.
 
-### Option 3: Adjust the touch sensitivity
+### Option 2: Adjust the touch sensitivity
 You can try to set `TOUCH_THRESHOLD` to a higher value, which means less sensitivity. Please see details in file `hardware/ESP32/boardtest/main_boardtest.cpp` and `hardware/ESP32/lvgl_hal_esp32.cpp`.
+
+### Option 3: Use a different display
+
+You can use the display from rev6 instead. It has a separate touch connector, so you'll need to do [a bit of soldering](https://discord.com/channels/1138116475559882852/1138117222263435425/1547012204396683325) to connect it.
+
+The display is available [here](https://www.buydisplay.com/2-8-inch-240x320-ips-tft-lcd-display-panel-optional-touch-panel-wide-view). Make sure to select **"capacitive touch panel"**.
 
 # Memory
 The ESP32 has only limited memory. If you are using WiFi, BLE and lvgl at the same time, you quickly run into memory issues.
