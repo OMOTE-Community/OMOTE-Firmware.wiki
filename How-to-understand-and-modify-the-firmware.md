@@ -492,21 +492,75 @@ The firmware in this repository will most likely work with rev6, but this has no
 
 ### Option 1: Use another display driver
 
-The firmware supports two display drivers, selectable in `platformio.ini`, line `-D DISPLAY_DRIVER=x`.
+The firmware supports three display drivers, selectable in `platformio.ini`,
+line `-D DISPLAY_DRIVER=x`.
 
-1. **LovyanGFX** (default) drives the screen via the ESP32-S3's LCD_CAM peripheral. It is fast and gives smoother animations (~25 fps), but may cause more ghost touches as a side effect.
-2. **Arduino_GFX** (at least with the used busses Arduino_ESP32PAR8 and Arduino_ESP32SPI) writes to the pins directly. It is slower and the frame rate drops noticeably (~12 fps), but your ghost touches may disappear.
+| | Driver | Bus on rev1-4 | Bus on rev5 | DMA | Flush | Touch via |
+|---|---|---|---|---|---|---|
+| **0** | LovyanGFX (default) | `Bus_SPI` | `Bus_Parallel8` (LCD_CAM) | yes | asynchronous, if two draw buffers fit | LovyanGFX' own I2C |
+| **1** | Arduino_GFX | `Arduino_ESP32SPI` | `Arduino_ESP32PAR8` | no | synchronous | `Adafruit_FT6206` / `Wire` |
+| **2** | Arduino_GFX | *not supported* | `Arduino_ESP32LCD8` (LCD_CAM) | yes | synchronous | `Adafruit_FT6206` / `Wire` |
 
-#### rev1 to rev4
+0. **LovyanGFX** is the fastest of the three and the only one that can start a
+   transfer and return before it has finished, so that LVGL renders the next
+   area while the current one is still being sent. That needs two draw buffers
+   in DMA capable RAM; if they do not fit, it falls back to one buffer and a
+   synchronous transfer automatically. This driver may cause more ghost touches
+   as a side effect.
+1. **Arduino_GFX with `Arduino_ESP32PAR8`** (rev5) resp. `Arduino_ESP32SPI`
+   (rev1-4) writes to the pins directly, without DMA. It is by far the slowest
+   option, but it has the lowest signal edge rates on the display bus - so this
+   is the one to try if you have ghost touches.
+2. **Arduino_GFX with `Arduino_ESP32LCD8`** (rev5 only) uses the same LCD_CAM
+   peripheral and DMA as LovyanGFX, but waits for the transfer before it
+   returns. It sits between the other two: almost as fast as LovyanGFX, without
+   the second draw buffer and without an open write transaction. Choosing it on
+   rev1-4 stops the build with an `#error` - the `Arduino_ESP32LCD8` class only
+   exists on the ESP32-S3. You can also try it if you have ghost touches.
 
-These revisions drive the display in SPI mode. In addition to switching drivers, you can try lowering `SPI_FREQUENCY` (default: 40 MHz), which is also set in `platformio.ini`. This setting works with both LovyanGFX and Arduino_GFX.
+#### If you have ghost touches, try driver 1 and driver 2.
 
-#### rev5 and later
+Driver 2 is worth trying before driver 1, because it can make ghost touches
+disappear while costing almost no speed - about 36 instead of 39 fps, where
+driver 1 drops to 13.
 
-Starting with rev5, display data is transferred in 8-bit parallel mode, and there is no explicit speed setting. Since LovyanGFX is faster than Arduino_GFX, switching to Arduino_GFX is the main thing to try if you see ghost touches.
+#### The bus clock: `SPI_FREQUENCY`
+
+`SPI_FREQUENCY` in `platformio.ini` (default 40 MHz) sets how fast the display
+bus is clocked. Despite its name it is not only about SPI: on rev5 it sets the
+write clock of the 8-bit parallel bus. Lowering it is another thing to try
+against ghost touches, and the first thing to try if a newly fitted display
+shows bands of noise instead of a picture.
+
+Which drivers read it:
+
+| Driver | rev1-4 | rev5 |
+|---|---|---|
+| 0 LovyanGFX | yes | yes |
+| 1 Arduino_GFX | yes | **no** |
+| 2 Arduino_GFX | – | yes |
+
+`Arduino_ESP32PAR8` (driver 1 on rev5) has no speed setting at all - it toggles
+the pins as fast as the CPU manages, which works out to roughly 2.6 MHz. So on
+rev5, lowering `SPI_FREQUENCY` while driver 1 is selected changes nothing.
+Drivers 0 and 2 hit 20 and 40 MHz exactly, without rounding.
+
+There is no upper limit in the code: a value that is too high for your panel is
+simply applied. If you are unsure, 20 MHz is a safe starting point.
+
+Measured on a rev5 board with the board test firmware, full screen redraw,
+one draw buffer:
+
+| Driver | Transfer | Frame | fps |
+|---|---|---|---|
+| 0 LovyanGFX, 40 MHz | 5.4 ms | 25.8 ms | 38.8 |
+| 1 Arduino_GFX PAR8 | 58.4 ms | 78.7 ms | 12.7 |
+| 2 Arduino_GFX LCD8, 40 MHz | 6.1 ms | 27.4 ms | 36.5 |
+| 2 Arduino_GFX LCD8, 20 MHz | 9.9 ms | 31.0 ms | 32.2 |
 
 ### Option 2: Adjust the touch sensitivity
-You can try to set `TOUCH_THRESHOLD` to a higher value, which means less sensitivity. Please see details in file `hardware/ESP32/boardtest/main_boardtest.cpp` and `hardware/ESP32/lvgl_hal_esp32.cpp`.
+
+You can try to set `TOUCH_THRESHOLD` to a higher value, which means less sensitivity. Please see details in file `hardware/ESP32/displaydriver.h`.
 
 ### Option 3: Use a different display
 
