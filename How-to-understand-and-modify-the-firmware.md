@@ -564,9 +564,11 @@ You can try to set `TOUCH_THRESHOLD` to a higher value, which means less sensiti
 
 ### Option 3: Use a different display
 
-You can use the display from rev6 instead. It has a separate touch connector, so you'll need to do [a bit of soldering](https://discord.com/channels/1138116475559882852/1138117222263435425/1547012204396683325) to connect it.
+You can use the display from rev6 instead (ER-TFT028A2-4 from BuyDisplay). It has a separate touch connector, so you'll need to do [a bit of soldering](https://discord.com/channels/1138116475559882852/1138117222263435425/1547012204396683325) to connect it.
 
 The display is available [here](https://www.buydisplay.com/2-8-inch-240x320-ips-tft-lcd-display-panel-optional-touch-panel-wide-view). Make sure to select **"capacitive touch panel"**.
+
+Activate `DISPLAY_INVERT_COLORS` in file `hardware/ESP32/displaydriver.h` when using this display.
 
 # Memory
 The ESP32 has only limited memory. If you are using WiFi, BLE and lvgl at the same time, you quickly run into memory issues.
