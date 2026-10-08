@@ -564,7 +564,29 @@ You can try to set `TOUCH_THRESHOLD` to a higher value, which means less sensiti
 
 ### Option 3: Use a different display
 
-You can use the display from rev6 instead (ER-TFT028A2-4 from BuyDisplay). It has a separate touch connector, so you'll need to do [a bit of soldering](https://discord.com/channels/1138116475559882852/1138117222263435425/1547012204396683325) to connect it.
+You can use the display from rev6 instead (ER-TFT028A2-4 from BuyDisplay). It has a separate touch connector, so you'll need to do a bit of soldering to connect it.
+
+| Breakout Pin | Signal  | Solder Point on the OMOTE Board                        | Note                    |
+|:------------:|---------|--------------------------------------------------------|-------------------------|
+| 1            | +VSW    | R30, +VSW pad (Alt. 1) **or** Q4 pin 3 (Alt. 2)        | use only one of the two |
+| 2            | nINT    | –                                                      | leave unconnected       |
+| 3            | TP_NRST | C23, TP_NRST pad                                       | touch reset             |
+| 4            | SCL     | R11, SCL pad                                           | I²C clock               |
+| 5            | SDA     | R12, SDA pad                                           | I²C data                |
+| 6            | GND     | C25, GND pad                                           | ground                  |
+
+<a href="https://github.com/user-attachments/assets/2f42856b-02f5-4166-bef1-496c0c1d8d33">
+  <img width="700" alt="solder points and breakout" src="https://github.com/user-attachments/assets/2f42856b-02f5-4166-bef1-496c0c1d8d33">
+</a>
+
+- [solder points (detail view)](https://github.com/user-attachments/assets/f4b73f3b-3557-42fa-a3e5-4509279e0434)
+- [breakout pins (detail view)](https://github.com/user-attachments/assets/37eb05d4-2d92-4465-889d-af5002ea2122)
+- [another detail view](https://github.com/user-attachments/assets/be9283c4-1575-4314-9bb9-9dcbb61ccabe)
+- [OMOTE rev3 solder points](https://github.com/user-attachments/assets/4d70265a-28b9-4f9f-9cfb-d4c2b8d04be6)
+- [OMOTE rev4 solder points](https://github.com/user-attachments/assets/bdc9d277-6754-4295-ac4d-2c5084fc3a21)
+- [OMOTE rev5 solder points](https://github.com/user-attachments/assets/bf402841-7e5d-44c4-94a2-4726c8cb37a0)
+
+I used solderable enamelled copper wire 0.5 mm.
 
 The display is available [here](https://www.buydisplay.com/2-8-inch-240x320-ips-tft-lcd-display-panel-optional-touch-panel-wide-view). Make sure to select **"capacitive touch panel"**.
 
