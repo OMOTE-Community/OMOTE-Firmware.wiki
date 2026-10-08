@@ -586,7 +586,7 @@ You can use the display from rev6 instead (ER-TFT028A2-4 from BuyDisplay). It ha
 - [OMOTE rev4 solder points](https://github.com/user-attachments/assets/bdc9d277-6754-4295-ac4d-2c5084fc3a21)
 - [OMOTE rev5 solder points](https://github.com/user-attachments/assets/bf402841-7e5d-44c4-94a2-4726c8cb37a0)
 
-I used solderable enamelled copper wire 0.5 mm.
+I used solderable enamelled copper wire 0.5 mm. It's best to first heat the end of the enameled wire long enough for the coating to burn off, then solder the wire to the pad.
 
 The display is available [here](https://www.buydisplay.com/2-8-inch-240x320-ips-tft-lcd-display-panel-optional-touch-panel-wide-view). Make sure to select **"capacitive touch panel"**.
 
